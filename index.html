@@ -538,7 +538,7 @@ body.hasplayer{padding-bottom:68px}
 .hclock{font-size:.95rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 [data-night="on"] .hclock{color:#7FE3D6}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.85rem}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.5rem .3rem;display:grid;justify-items:center;gap:.06rem;box-shadow:var(--shadow)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.45rem .3rem;display:grid;justify-items:center;align-content:center;gap:.05rem;box-shadow:var(--shadow)}
 .stat .ic{width:19px;height:19px;color:var(--brand-2);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .stat b{font-family:var(--kufi);font-size:1.2rem;color:var(--brand);line-height:1.25;font-variant-numeric:tabular-nums}
 .stat span{font-size:.66rem;color:var(--ink-2);font-weight:800}
@@ -590,6 +590,7 @@ body.hasplayer{padding-bottom:68px}
 [data-night="on"] .books li b{color:#EAF3F0}
 .wave{display:flex;align-items:flex-end;gap:3px;height:40px;margin:.15rem 0 .3rem}
 .wave i{flex:1;border-radius:2px;background:linear-gradient(180deg,var(--brand-2),var(--brand));animation:wv 1.5s ease-in-out infinite alternate;height:30%}
+.wave i:nth-child(1){height:34%}.wave i:nth-child(2){height:62%}.wave i:nth-child(3){height:88%}.wave i:nth-child(4){height:46%}.wave i:nth-child(5){height:74%}.wave i:nth-child(6){height:100%}.wave i:nth-child(7){height:52%}.wave i:nth-child(8){height:80%}.wave i:nth-child(9){height:38%}.wave i:nth-child(10){height:66%}.wave i:nth-child(11){height:94%}.wave i:nth-child(12){height:44%}.wave i:nth-child(13){height:70%}.wave i:nth-child(14){height:100%}.wave i:nth-child(15){height:56%}.wave i:nth-child(16){height:84%}.wave i:nth-child(17){height:40%}.wave i:nth-child(18){height:64%}
 .wave i:nth-child(3n){animation-duration:1.1s}
 .wave i:nth-child(4n){animation-duration:1.9s}
 .wave i:nth-child(5n){animation-duration:1.35s}
@@ -602,6 +603,13 @@ body.hasplayer{padding-bottom:68px}
 [data-night="on"] .duas li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 [data-night="on"] .duas p{color:#F2F8F5}
 [data-night="on"] .duas span{color:#E3C88C}
+.cityrow{display:flex;align-items:center;gap:.4rem;margin-top:.45rem}
+.cityrow span{font-size:.68rem;font-weight:800;color:var(--ink-2)}
+.cityrow select{flex:1;min-width:0;font:inherit;font-size:.76rem;font-weight:800;color:var(--brand);background:var(--page-2);border:1px solid var(--line);border-radius:10px;padding:.3rem .45rem;min-height:34px}
+[data-night="on"] .cityrow select{background:rgba(255,255,255,.08);color:#EAF5F1;border-color:rgba(255,255,255,.16)}
+#pray-err{color:#B91C1C;font-weight:800}
+[data-night="on"] #pray-err{color:#FCA5A5}
+#pray-status{font-size:.64rem}
 .ptrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.1rem}
 .pt-t b{display:block;font-family:var(--kufi);font-size:.92rem;color:var(--brand)}
 .pt-t span{display:block;font-size:1.5rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
@@ -830,7 +838,7 @@ body.hasplayer{padding-bottom:68px}
 <div class="wrap grid2">
   <div class="col-main">
     <article class="c2" id="ibadah">
-      <div class="c2h"><svg class="ic"><use href="#i-compass"/></svg><h3>العبادة اليومية</h3><span class="tag2">مواقيت القاهرة</span></div>
+      <div class="c2h"><svg class="ic"><use href="#i-compass"/></svg><h3>العبادة اليومية</h3><span class="tag2" id="city-tag">مواقيت القاهرة</span></div>
       <div class="pray" id="pray">
         <div data-p="fajr"><b>—</b>الفجر</div>
         <div data-p="sunrise"><b>—</b>الشروق</div>
@@ -840,6 +848,7 @@ body.hasplayer{padding-bottom:68px}
         <div data-p="isha"><b>—</b>العشاء</div>
       </div>
       <div class="c2n" id="next-pray">—</div>
+      <div class="c2n" id="pray-status">بيتجيب المواقيت من Aladhan…</div>
       <div class="c2f"><a class="mini gold" href="#duas">أذكار وأدعية</a><a class="mini" href="#portal-ibadah">كل العبادات</a></div>
     </article>
 
@@ -893,7 +902,7 @@ body.hasplayer{padding-bottom:68px}
     </article>
 
     <article class="c2" id="ptimes">
-      <div class="c2h"><svg class="ic"><use href="#i-clock"/></svg><h3>مواقيت الصلاة</h3><span class="tag2">القاهرة</span></div>
+      <div class="c2h"><svg class="ic"><use href="#i-clock"/></svg><h3>مواقيت الصلاة</h3><span class="tag2" id="city-tag2">القاهرة</span></div>
       <div class="ptrow">
         <div class="pt-t"><b id="p-name">—</b><span id="p-time">—</span></div>
         <div class="ring">
@@ -901,7 +910,12 @@ body.hasplayer{padding-bottom:68px}
           <div class="ringt"><b id="p-count">—</b><span>باقي</span></div>
         </div>
       </div>
-      <div class="c2n src2">المصدر: Aladhan — طريقة ٥ (الهيئة المصرية العامة للمساحة).</div>
+      <label class="cityrow" for="city-sel"><span>المدينة</span>
+        <select id="city-sel" aria-label="اختر مدينة المواقيت"></select>
+      </label>
+      <div class="c2n" id="pray-date">—</div>
+      <div class="c2n" id="pray-err" hidden>تعذّر جلب مواقيت اليوم. <button class="mini" id="pray-retry" type="button">حاول تاني</button></div>
+      <div class="c2n src2" id="pray-src">المصدر: Aladhan — المواقيت بتيجي لايف، ومفيش جدول بديل بيتعرض كأنه حي.</div>
     </article>
   </aside>
 </div>
@@ -1263,7 +1277,7 @@ function hijri(d,wd){try{return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umal
 function greg(d,wd){return d.toLocaleDateString('ar-EG',{weekday:wd?'long':undefined,day:'numeric',month:'long',year:'numeric'})}
 function drawPray(){$$('#pray div').forEach(d=>{const v=PRAY[d.dataset.p];d.querySelector('b').textContent=v?ar(v):'—'})}
 function drawPrayNames(){$$('#pray div').forEach(d=>{const k=d.dataset.p;const tn=[...d.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(tn)tn.nodeValue=' '+(lang==='en'?EN_NAMES[k]:NAMES[k])})}
-function nextPray(){const now=new Date();const mins=now.getHours()*60+now.getMinutes();const order=['fajr','sunrise','dhuhr','asr','maghrib','isha'];let next=null;
+function nextPray(){if(window.__prayOK===false)return;const now=new Date();const mins=now.getHours()*60+now.getMinutes();const order=['fajr','sunrise','dhuhr','asr','maghrib','isha'];let next=null;
  for(const k of order){const [h,m]=PRAY[k].split(':').map(Number);if(h*60+m>mins){next={k,mins:h*60+m};break}}
  if(!next){next={k:'fajr',mins:24*60+ +PRAY.fajr.split(':')[0]*60+ +PRAY.fajr.split(':')[1]}}
  const diff=next.mins-mins;const hh=Math.floor(diff/60),mm=diff%60;
@@ -1275,12 +1289,7 @@ function tick(){const d=new Date();
  $('#cell-date').textContent=g;
  $('#ayah-date').textContent='آية اليوم — '+h}
 drawPray();tick();setInterval(tick,15000);applyNight();
-/* live prayer times (falls back to the embedded table) */
-fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5').then(r=>r.json()).then(j=>{
- const t=j&&j.data&&j.data.timings;if(!t)return;
- PRAY.fajr=t.Fajr;PRAY.sunrise=t.Sunrise;PRAY.dhuhr=t.Dhuhr;PRAY.asr=t.Asr;PRAY.maghrib=t.Maghrib;PRAY.isha=t.Isha;
- prayDate=(j.data.date&&j.data.date.gregorian&&j.data.date.gregorian.date)||prayDate;drawPray();nextPray();
-}).catch(()=>{});
+/* prayer times are loaded by the dedicated loader below (no silent fallback) */
 /* ---------- wird ---------- */
 let wird=store.get('wird',{n:0,goal:20});
 function drawWird(){const n=Math.max(0,wird.n||0),g=Math.max(1,wird.goal||20);const pct=Math.min(100,Math.round(n/g*100));
@@ -1553,8 +1562,8 @@ function tickLive(){const d=new Date();
  for(const k of order){const t=prayMins(k)*60;if(t>secs){nk=k;nsec=t;break}}
  if(!nk){nk='fajr';nsec=1440*60+prayMins('fajr')*60}
  const diff=nsec-secs,hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
- const pc=$('#p-count');if(pc)pc.textContent=ar(pad2(hh)+':'+pad2(mm)+':'+pad2(ss));
- const np=$('#next-pray');if(np)np.textContent=(lang==='en'?'Next prayer: ':'الصلاة القادمة: ')+(lang==='en'?EN_NAMES[nk]:NAMES[nk])+' — '+(PRAY[nk]?ar(PRAY[nk]):'');
+ const pc=$('#p-count');if(pc&&window.__prayOK!==false)pc.textContent=ar(pad2(hh)+':'+pad2(mm)+':'+pad2(ss));
+ const np=$('#next-pray');if(np&&window.__prayOK!==false)np.textContent=(lang==='en'?'Next prayer: ':'الصلاة القادمة: ')+(lang==='en'?EN_NAMES[nk]:NAMES[nk])+' — '+(PRAY[nk]?ar(PRAY[nk]):'');
  $$('#pray div').forEach(x=>x.classList.toggle('on',x.dataset.p===nk))}
 setInterval(tickLive,1000);tickLive();paintSky();setInterval(paintSky,20000);
 (function(){const box=$('#sky-stars');if(!box)return;let h='';for(let i=0;i<90;i++){const x=(Math.random()*100).toFixed(2),y=(Math.random()*62).toFixed(2),r=(Math.random()*1.5+0.7).toFixed(1),d=(Math.random()*3).toFixed(1);h+='<i style="left:'+x+'%;top:'+y+'%;width:'+r+'px;height:'+r+'px;animation-delay:'+d+'s"></i>'}box.innerHTML=h})();
@@ -1588,6 +1597,7 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
   o.forEach(function(k){var v=(typeof PRAY!=='undefined'&&PRAY[k])||'00:00';var p=String(v).split(':');m.push({k:k,s:(+p[0]||0)*3600+(+p[1]||0)*60,t:String(v)})});return m}
  function pad2(n){return String(n).length<2?'0'+n:String(n)}
  function tick(){
+  if(window.__prayOK===false){return}
   var d=new Date(),secs=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),ms=marks();
   var prev=null,next=null;
   for(var i=0;i<ms.length;i++){if(ms[i].s<=secs)prev=ms[i];else{next=ms[i];break}}
@@ -1614,6 +1624,84 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
    if(ra.addEventListener)ra.addEventListener('playing',function(){rb.setAttribute('aria-pressed','true')},{once:true});
   }else{ra.pause();rb.setAttribute('aria-pressed','false');if(lab)lab.textContent='شغّل الإذاعة'}
  });
+})();
+</script>
+
+<script>
+/* prayer times: live from Aladhan only — city explicit, date shown, no silent fallback */
+(function(){
+ var CITIES=[
+  {n:'القاهرة',c:'Cairo',co:'Egypt',m:5},
+  {n:'الإسكندرية',c:'Alexandria',co:'Egypt',m:5},
+  {n:'الجيزة',c:'Giza',co:'Egypt',m:5},
+  {n:'مكة المكرمة',c:'Makkah',co:'Saudi Arabia',m:4},
+  {n:'المدينة المنورة',c:'Medina',co:'Saudi Arabia',m:4},
+  {n:'الرياض',c:'Riyadh',co:'Saudi Arabia',m:4},
+  {n:'دبي',c:'Dubai',co:'United Arab Emirates',m:16},
+  {n:'الدوحة',c:'Doha',co:'Qatar',m:10},
+  {n:'الكويت',c:'Kuwait City',co:'Kuwait',m:9},
+  {n:'عمّان',c:'Amman',co:'Jordan',m:23},
+  {n:'بيروت',c:'Beirut',co:'Lebanon',m:3},
+  {n:'بغداد',c:'Baghdad',co:'Iraq',m:3},
+  {n:'الخرطوم',c:'Khartoum',co:'Sudan',m:5},
+  {n:'تونس',c:'Tunis',co:'Tunisia',m:3},
+  {n:'الجزائر',c:'Algiers',co:'Algeria',m:3},
+  {n:'الرباط',c:'Rabat',co:'Morocco',m:3},
+  {n:'إستانبول',c:'Istanbul',co:'Turkey',m:13},
+  {n:'لندن',c:'London',co:'United Kingdom',m:3},
+  {n:'برلين',c:'Berlin',co:'Germany',m:3},
+  {n:'باريس',c:'Paris',co:'France',m:3},
+  {n:'نيويورك',c:'New York',co:'United States',m:2},
+  {n:'تورونتو',c:'Toronto',co:'Canada',m:2}
+ ];
+ var KEY='jz.city';
+ var sel=document.getElementById('city-sel');
+ var idx=0;try{idx=parseInt(localStorage.getItem(KEY)||'0',10)||0}catch(e){}
+ if(idx<0||idx>=CITIES.length)idx=0;
+ if(sel){CITIES.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=x.n;sel.appendChild(o)});sel.value=String(idx);
+  sel.addEventListener('change',function(){idx=parseInt(sel.value,10)||0;try{localStorage.setItem(KEY,String(idx))}catch(e){} load()})}
+ function el(id){return document.getElementById(id)}
+ function setCityLabels(name){
+  var a=el('city-tag'),b=el('city-tag2');
+  if(a)a.textContent='مواقيت '+name; if(b)b.textContent=name;
+ }
+ function fail(){
+  window.__prayOK=false;
+  ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){if(typeof PRAY!=='undefined')PRAY[k]=''});
+  var box=document.getElementById('pray');
+  if(box){Array.prototype.forEach.call(box.querySelectorAll('b'),function(b){b.textContent='—'});Array.prototype.forEach.call(box.querySelectorAll('div'),function(d){d.classList.remove('on')})}
+  var pc=el('p-count');if(pc)pc.textContent='--:--:--';
+  var pn=el('p-name');if(pn)pn.textContent='—';
+  var pt=el('p-time');if(pt)pt.textContent='—';
+  var np=el('next-pray');if(np)np.textContent='تعذّر جلب مواقيت اليوم — مش بنعرض جدول قديم كأنه حي.';
+  var st=el('pray-status');if(st)st.textContent='المواقيت مش متاحة دلوقتي.';
+  var dt=el('pray-date');if(dt)dt.textContent='—';
+  var er=el('pray-err');if(er)er.removeAttribute('hidden');
+  var fg=el('rg-fg');if(fg)fg.setAttribute('stroke-dashoffset','276.5');
+ }
+ function ok(j){
+  var t=j&&j.data&&j.data.timings;if(!t){fail();return}
+  window.__prayOK=true;
+  PRAY.fajr=t.Fajr;PRAY.sunrise=t.Sunrise;PRAY.dhuhr=t.Dhuhr;PRAY.asr=t.Asr;PRAY.maghrib=t.Maghrib;PRAY.isha=t.Isha;
+  if(typeof drawPray==='function')drawPray();
+  if(typeof nextPray==='function')nextPray();
+  var g=(j.data.date&&j.data.date.gregorian)||{},h=(j.data.date&&j.data.date.hijri)||{};
+  var dt=el('pray-date');
+  if(dt)dt.textContent='مواقيت '+g.weekday.ar+' '+g.day+' '+g.month.ar+' '+g.year+(h.date?' — '+h.day+' '+h.month.ar+' '+h.year+' هـ':'');
+  var st=el('pray-status');
+  if(st)st.textContent='مواقيت '+CITIES[idx].n+' — الفجر '+t.Fajr+' · محدّثة الآن من Aladhan.';
+  var er=el('pray-err');if(er)er.setAttribute('hidden','');
+ }
+ function load(){
+  var c=CITIES[idx];setCityLabels(c.n);
+  var er=el('pray-err');if(er)er.setAttribute('hidden','');
+  var st=el('pray-status');if(st)st.textContent='بيتجيب مواقيت '+c.n+' من Aladhan…';
+  var d=new Date(),dmy=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
+  var url='https://api.aladhan.com/v1/timingsByCity/'+dmy+'?city='+encodeURIComponent(c.c)+'&country='+encodeURIComponent(c.co)+'&method='+c.m;
+  fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(ok).catch(fail);
+ }
+ var rb=el('pray-retry');if(rb)rb.addEventListener('click',load);
+ load();
 })();
 </script>
 </body>
