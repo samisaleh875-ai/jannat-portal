@@ -409,6 +409,26 @@ body.hasplayer{padding-bottom:68px}
  .skyline{height:24%}
  .ghint{font-size:.62rem}
 }
+/* ---------- living strip (first screen) ---------- */
+.portal-screen{grid-template-rows:auto auto;align-content:center;row-gap:1.1rem}
+.live{display:inline-flex;align-items:center;gap:.42rem;background:#B3261E;color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:.24rem .62rem;margin:0 auto .45rem;letter-spacing:.02em;box-shadow:0 6px 18px rgba(179,38,30,.35)}
+.live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.65)}}
+.living-strip{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;width:min(1080px,94vw)}
+.lcard{display:flex;flex-direction:column;gap:.42rem;background:rgba(5,26,28,.62);backdrop-filter:blur(10px);border:1px solid rgba(231,211,161,.32);border-radius:18px;padding:.85rem .95rem;color:#F7EEDC;text-align:start;box-shadow:0 18px 46px rgba(0,0,0,.32)}
+.lk{font-size:.66rem;font-weight:800;color:#E7D3A1;letter-spacing:.04em}
+.ltext{font-family:var(--naskh);font-size:1.02rem;line-height:1.95;color:#FFF8E9;margin:0}
+.lref{font-size:.7rem;color:#BFD6D0;font-weight:700}
+.lbig{font-family:var(--kufi);font-size:1.1rem;color:#fff;line-height:1.5}
+.lsub{font-size:.7rem;color:#BFD6D0;font-weight:700}
+.mini{align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.1);border:1px solid rgba(231,211,161,.32);color:#F7EEDC;border-radius:11px;padding:.35rem .85rem;font-size:.76rem;font-weight:800;font-family:inherit;cursor:pointer}
+.mini:hover{background:rgba(255,255,255,.18)}
+.mini.gold{background:linear-gradient(135deg,#F1DBA4,#B98F3E);color:#2A1F07;border-color:transparent}
+.lcard .bar{width:100%;height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.lcard .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E7D3A1,#F7EEDC)}
+.lnote{font-size:.64rem;color:#A9C4BD;font-weight:700}
+@media (max-width:860px){.living-strip{grid-template-columns:1fr;width:min(360px,94vw)}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
 @media print{.topbar,.doors,.menu,.toast,.preview-pill,.player{display:none}}
 </style>
 <style>
@@ -542,10 +562,11 @@ body.hasplayer{padding-bottom:68px}
       
     </svg>
     <div class="gate-inner">
+      <div class="live"><i></i>مباشر الآن</div>
       <div class="gdate" id="cell-date">—</div>
       <div class="gclock" id="clock">—</div>
-      <div class="gnext" id="next-pray">—</div>
       <div class="gcount" id="p-count">—</div>
+      <div class="gnext" id="next-pray">—</div>
       <div class="pray" id="pray">
         <div data-p="fajr"><b>—</b>الفجر</div>
         <div data-p="sunrise"><b>—</b>الشروق</div>
@@ -554,17 +575,33 @@ body.hasplayer{padding-bottom:68px}
         <div data-p="maghrib"><b>—</b>المغرب</div>
         <div data-p="isha"><b>—</b>العشاء</div>
       </div>
-      <button class="wird" id="wird-add" title="اضغط لتسجيل صفحة في وردك">
-        <svg class="ring" viewBox="0 0 84 84" aria-hidden="true">
-          <circle cx="42" cy="42" r="36" class="ring-bg"/>
-          <circle cx="42" cy="42" r="36" class="ring-fg" id="ring-fg"/>
-        </svg>
-        <span class="wtxt"><b><span id="wird-num">٠</span> <span id="wird-of">من</span> <span id="wird-goal">٢٠</span> <span id="wird-unit">صفحة</span></b><small>وردك اليوم — اضغط لتسجيل صفحة</small></span>
-      </button>
-      <span class="bar" style="display:none"><i id="wird-bar"></i></span>
       <a class="enter" href="#" data-open="المصحف"><span>ادخل</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <div class="ghint">يفتح المصحف من عند آخر صفحة وقفت عندها</div>
     </div>
+  </div>
+  <div class="living-strip" aria-label="آية اليوم ووردك ورحلتك">
+    <article class="lcard" aria-label="آية اليوم">
+      <div class="lk">آية اليوم</div>
+      <p class="ltext" id="ayah-text">… بيتجاب آية اليوم من المصدر</p>
+      <div class="lref" id="ayah-ref"></div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        <button class="mini" id="ayah-copy">نسخ</button>
+        <button class="mini" id="ayah-save">حفظ</button>
+      </div>
+    </article>
+    <article class="lcard" aria-label="وردك اليوم">
+      <div class="lk">وردك اليوم</div>
+      <div class="lbig"><span id="wird-num">٠</span> <span id="wird-of">من</span> <span id="wird-goal">٢٠</span> <span id="wird-unit">صفحة</span></div>
+      <div class="bar"><i id="wird-bar"></i></div>
+      <button class="mini gold" id="wird-add">+ إنجاز صفحة</button>
+      <div class="lnote">بيتحفظ على جهازك — من غير حساب</div>
+    </article>
+    <article class="lcard" aria-label="أكمل رحلتك">
+      <div class="lk">أكمل رحلتك</div>
+      <div class="lbig" id="cont-last">لم تبدأ بعد</div>
+      <div class="lsub">المحفوظات: <span id="cont-bm">٠</span></div>
+      <a class="mini gold" href="#" data-open="المصحف">افتح المصحف</a>
+    </article>
   </div>
   <button class="snd" id="snd-btn" aria-pressed="false" title="صوت خفيف اختياري"><svg class="ic"><use href="#i-mic"/></svg><span>صوت</span></button>
   <a class="scrolldown" href="#explore" aria-label="كمّل لتحت"><svg class="ic"><use href="#i-down"/></svg></a>
@@ -736,8 +773,8 @@ body.hasplayer{padding-bottom:68px}
   <div class="dgrid">
     <article class="ayah">
       <span class="lbl" id="ayah-date">آية اليوم</span>
-      <p class="text">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
-      <p class="ref">سورة الرعد — الآية ٢٨</p>
+      <p class="text" id="daily-ayah-text">… بيتجاب آية اليوم من المصدر</p>
+      <p class="ref" id="daily-ayah-ref"></p>
       <div class="acts">
         <a class="btn btn-gold" href="#portal-quran"><svg class="ic"><use href="#i-quran"/></svg>اقرأ في المصحف</a>
         <button class="btn btn-line" data-copy="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ — الرعد ٢٨"><svg class="ic"><use href="#i-copy"/></svg>نسخ</button>
@@ -977,11 +1014,33 @@ function drawLast(){const v=$('#j-last'),s=$('#j-last-sub'),r=$('#resume'),rt=$(
  if(last){v.textContent=last.label;const d=new Date(last.at);s.textContent=(en?'Last opened: ':'آخر مرة: ')+d.toLocaleDateString(en?'en-GB':'ar-EG',{day:'numeric',month:'long'})+' — '+d.toLocaleTimeString(en?'en-GB':'ar-EG',{hour:'2-digit',minute:'2-digit'});
   if(r)r.classList.add('on');if(rt)rt.textContent=last.label}else{v.textContent=en?'Not started yet':'لسه مبدأتش';s.textContent=en?'Open any section and we will save your place here.':'افتح أي قسم من البوابة وهنحفظ موضعك هنا.';if(r)r.classList.remove('on')}}
 function drawBm(){const box=$('#j-bm'),c=$('#j-bm-count'),e=$('#j-bm-empty');
- box.innerHTML='';c.textContent=ar(bm.length);
+ box.innerHTML='';c.textContent=ar(bm.length);const cb=$('#cont-bm');if(cb)cb.textContent=ar(bm.length);
  e.style.display=bm.length?'none':'block';
  bm.slice(0,4).forEach(b=>{const a=document.createElement('a');a.href='#';a.innerHTML='<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+b.t.slice(0,34)+(b.t.length>34?'…':'')+'</span><span>'+b.ref+'</span>';
   a.addEventListener('click',ev=>{ev.preventDefault();toast('محفوظ: '+b.ref)});box.appendChild(a)})}
 drawLast();drawBm();
+/* ---------- living strip: ayah of the day (live) + continue ---------- */
+function arDigits(x){return String(x).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d])}
+function stripTashkeel(x){return String(x).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')}
+let todayAyah=null;
+function dayOfYear(){const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)}
+function ayahNumber(){return ((dayOfYear()*37)%6236)+1}
+function paintAyah(a){
+ const ref='سورة '+stripTashkeel(a.surah.name).replace(/^سورة\s*/,'').trim()+' — الآية '+arDigits(a.numberInSurah)+' · من alquran.cloud';
+ todayAyah={t:a.text,ref:ref};
+ const t=$('#ayah-text'),r=$('#ayah-ref'),dt=$('#daily-ayah-text'),dr=$('#daily-ayah-ref');
+ if(t)t.textContent='﴿ '+a.text+' ﴾'; if(r)r.textContent=ref;
+ if(dt)dt.textContent='﴿ '+a.text+' ﴾'; if(dr)dr.textContent=ref;
+ document.querySelectorAll('#daily [data-copy]').forEach(b=>{b.dataset.copy=a.text+' — '+ref});
+ document.querySelectorAll('#daily [data-bm]').forEach(b=>{b.dataset.bm=a.text+'|'+ref});
+}
+function ayahFail(){const t=$('#ayah-text'),r=$('#ayah-ref');if(t)t.textContent='تعذّر جلب آية اليوم الآن.';if(r)r.textContent='اتأكد من الاتصال بالإنترنت — النص بيتجاب لايف من alquran.cloud، ومش بنكتب نص شرعي من غير مصدر.'}
+function loadAyah(){fetch('https://api.alquran.cloud/v1/ayah/'+ayahNumber()+'/quran-uthmani').then(r=>r.json()).then(j=>{if(j&&j.data&&j.data.text){paintAyah(j.data)}else{ayahFail()}}).catch(ayahFail)}
+loadAyah();
+const cpy=$('#ayah-copy');if(cpy)cpy.addEventListener('click',()=>{if(!todayAyah)return;const txt=todayAyah.t+' — '+todayAyah.ref;if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('اتنسخت الآية مع مصدرها'),()=>toast('مش قادر أنسخ الآن'))}else{toast('مش قادر أنسخ الآن')}});
+const svb=$('#ayah-save');if(svb)svb.addEventListener('click',()=>{if(!todayAyah)return;if(!bm.some(x=>x.t===todayAyah.t)){bm.unshift({t:todayAyah.t,ref:todayAyah.ref});store.set('bm',bm);drawBm();toast('اتحفظت في محفوظاتي')}else{toast('محفوظة عندك بالفعل')}});
+function drawContinue(){const l=$('#cont-last'),c=$('#cont-bm');if(l)l.textContent=last?(last.label||'آخر موضع'):'لم تبدأ بعد';if(c)c.textContent=ar(bm.length)}
+drawContinue();
 $('#j-open').addEventListener('click',()=>{if(last){openSheet(last.label,secBody(last.label))}else{toast('لسه مفيش موضع محفوظ — افتح أي قسم الأول')}});
 const rl=$('#resume-link');if(rl)rl.addEventListener('click',e=>{e.preventDefault();if(last)openSheet(last.label,secBody(last.label))});
 /* ---------- sheet ---------- */
