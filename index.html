@@ -576,11 +576,12 @@ body{background:var(--paper);color:var(--ink)}
 .pt-t span{display:block;font-size:1.45rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
 .ring{position:relative;width:86px;height:86px;flex:none}
 .ring.big{width:104px;height:104px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring svg{width:100%;height:100%}
+.ring .rgbg,.ring .rgfg{transform:rotate(-90deg);transform-origin:50% 50%}
 .rgbg{fill:none;stroke:var(--hair2);stroke-width:9}
 .rgfg{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset .8s linear}
 .ring.big .rgbg,.ring.big .rgfg{stroke-width:8}
-.ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;writing-mode:horizontal-tb;width:100%;height:100%;transform:none}
+.ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;writing-mode:horizontal-tb;width:100%;height:100%;transform:none!important;rotate:none!important}
 .ringt b{display:block;width:100%;font-size:.6rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .ringt span{display:block;width:100%;font-size:.52rem;color:var(--ink2);font-weight:800}
 .cityrow{display:flex;align-items:center;gap:.4rem;margin-top:.45rem}
