@@ -1676,9 +1676,10 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
   if(st)st.textContent='مواقيت '+CITIES[idx].n+' — الفجر '+ar(String(T.fajr).slice(0,5))+' · لايف من Aladhan.';
   try{
    var g=(j.data.date&&j.data.date.gregorian)||{},h=(j.data.date&&j.data.date.hijri)||{};
-   var wk=(g.weekday&&(g.weekday.ar||g.weekday))||'',mo=(g.month&&(g.month.ar||g.month))||'';
+   var pick=function(v){return (v&&typeof v==='object')?(v.ar||v.en||''):(v||'')};
+   var wk=pick(g.weekday),mo=pick(g.month),hm=pick(h.month),hd=pick(h.day),hy=pick(h.year);
    var dt=el('pray-date');
-   if(dt)dt.textContent='مواقيت '+wk+' '+g.day+' '+mo+' '+g.year+(h.date?' — '+h.day+' '+h.month.ar+' '+h.year+' هـ':'');
+   if(dt)dt.textContent='مواقيت '+wk+' '+g.day+' '+mo+' '+g.year+(h.date?' — '+hd+' '+hm+' '+hy+' هـ':'');
   }catch(e){}
   var er=el('pray-err');if(er)er.setAttribute('hidden','');
  }
