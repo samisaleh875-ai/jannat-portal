@@ -838,7 +838,7 @@ function nextPray(){const now=new Date();const mins=now.getHours()*60+now.getMin
 function tick(){const d=new Date();
  $('#clock').textContent=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
  const h=hijri(d),g=greg(d),hs=hijri(d,false),gs=greg(d,false);
- $('#hdr-date').textContent=hs+' هـ — '+gs;
+ $('#hdr-date').textContent=hs+' — '+gs;
  $('#cell-date').textContent=g;
  $('#ayah-date').textContent='آية اليوم — '+h;
  nextPray()}
