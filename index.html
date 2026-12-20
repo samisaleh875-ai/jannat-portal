@@ -77,8 +77,8 @@ svg{display:block}
 .hero-in{position:absolute;inset:0;z-index:2}
 .hero-copy{position:absolute;inset:0}
 .hero h1{position:absolute;top:6.0%;right:8.9%;width:29.4%;margin:0;text-align:center;font-family:var(--serif);font-weight:800;font-size:clamp(20px,4.68vw,64px);line-height:1.06;color:#0f2d55;text-shadow:0 2px 10px rgba(255,255,255,.6)}
-.hero .sub{position:absolute;top:36.6%;right:8.9%;width:29.4%;margin:0;text-align:center;font-size:clamp(9px,1.9vw,26px);font-weight:700;color:#0f2d55;text-shadow:0 2px 10px rgba(255,255,255,.6)}
-.hero .line{position:absolute;top:53.2%;right:8.9%;width:29.4%;margin:0;text-align:center;font-size:clamp(8px,1.24vw,17px);font-weight:600;color:#123a68;text-shadow:0 2px 10px rgba(255,255,255,.6)}
+.hero .sub{position:absolute;top:32%;right:8.9%;width:29.4%;margin:0;text-align:center;font-size:clamp(9px,1.9vw,26px);font-weight:700;color:#0f2d55;text-shadow:0 2px 10px rgba(255,255,255,.6)}
+.hero .line{position:absolute;top:46%;right:8.9%;width:29.4%;margin:0;text-align:center;font-size:clamp(8px,1.24vw,17px);font-weight:600;color:#123a68;text-shadow:0 2px 10px rgba(255,255,255,.6)}
 .search{display:flex;align-items:center;gap:8px;width:100%;max-width:720px;margin:34px 0 0;background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:7px;box-shadow:0 8px 26px rgba(8,30,60,.16)}
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:16px;color:var(--ink);padding:0 16px;height:50px}
 .search input::placeholder{color:#7C93B0}
@@ -240,6 +240,19 @@ svg{display:block}
   .tabs a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tabs a.on{color:var(--blue)}
   .tabs a.on svg{stroke:var(--blue)}
+}
+</style>
+
+<style>
+@media (max-width:768px){
+  .hero{aspect-ratio:auto;height:42vw;min-height:160px;overflow:visible;margin-bottom:80px;
+        background-size:auto 64vw;background-position:left center;background-repeat:no-repeat}
+  .hero h1,.hero .sub,.hero .line{display:none}
+  .hero .search{position:absolute;top:calc(100% + 14px);left:16px;right:16px;width:auto;height:48px;
+        max-width:none;margin:0;padding:4px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(8,30,60,.14)}
+  .hero .search input{height:100%;font-size:15px;padding:0 12px}
+  .hero .search button{height:100%;padding:0 18px;font-size:14px;border-radius:9px}
+  .hero .search button svg{width:16px;height:16px}
 }
 </style>
 </head>
