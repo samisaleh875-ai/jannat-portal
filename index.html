@@ -657,6 +657,21 @@ body{background:var(--paper);color:var(--ink)}
  .reveal{opacity:1!important;animation:none!important}
 }
 
+
+/* visitor toolbar: only search, text size, night, tools — icon buttons, no capsules */
+.toolrow .topbar{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:.35rem}
+.toolrow .topbar .wrap{justify-content:flex-start;gap:.2rem;padding:0!important}
+.toolrow .navctl{display:none!important}
+.toolrow .preview-pill{display:none!important}
+.toolrow .pop{display:none!important}
+.toolrow #btn-elder,.toolrow #btn-install,.toolrow #btn-share{display:none!important}
+.toolrow .tb{flex-direction:column;gap:.08rem;background:none!important;border:0!important;padding:.22rem .55rem;min-height:44px;color:var(--ink2);border-radius:12px}
+.toolrow .tb .ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toolrow .tb .lbl{font-size:.55rem;font-weight:800;color:var(--ink3);white-space:nowrap}
+.toolrow .tb:hover{background:rgba(184,137,47,.12);color:var(--gold)}
+.toolrow .tb[aria-expanded="true"]{background:rgba(184,137,47,.16);color:var(--gold)}
+.hd-act a[href="#daily"]{display:none!important}
+
 </style>
 <style>
 .pop{position:relative;display:inline-flex}
