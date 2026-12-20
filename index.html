@@ -1685,11 +1685,14 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
   PRAY.fajr=t.Fajr;PRAY.sunrise=t.Sunrise;PRAY.dhuhr=t.Dhuhr;PRAY.asr=t.Asr;PRAY.maghrib=t.Maghrib;PRAY.isha=t.Isha;
   if(typeof drawPray==='function')drawPray();
   if(typeof nextPray==='function')nextPray();
-  var g=(j.data.date&&j.data.date.gregorian)||{},h=(j.data.date&&j.data.date.hijri)||{};
-  var dt=el('pray-date');
-  if(dt)dt.textContent='مواقيت '+g.weekday.ar+' '+g.day+' '+g.month.ar+' '+g.year+(h.date?' — '+h.day+' '+h.month.ar+' '+h.year+' هـ':'');
   var st=el('pray-status');
   if(st)st.textContent='مواقيت '+CITIES[idx].n+' — الفجر '+t.Fajr+' · محدّثة الآن من Aladhan.';
+  try{
+   var g=(j.data.date&&j.data.date.gregorian)||{},h=(j.data.date&&j.data.date.hijri)||{};
+   var wk=(g.weekday&&(g.weekday.ar||g.weekday))||'',mo=(g.month&&(g.month.ar||g.month))||'';
+   var dt=el('pray-date');
+   if(dt)dt.textContent='مواقيت '+wk+' '+g.day+' '+mo+' '+g.year+(h.date?' — '+h.day+' '+h.month.ar+' '+h.year+' هـ':'');
+  }catch(e){}
   var er=el('pray-err');if(er)er.setAttribute('hidden','');
  }
  function load(){
