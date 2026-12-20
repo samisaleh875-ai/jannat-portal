@@ -1562,9 +1562,9 @@ function tickLive(){const d=new Date();
  for(const k of order){const t=prayMins(k)*60;if(t>secs){nk=k;nsec=t;break}}
  if(!nk){nk='fajr';nsec=1440*60+prayMins('fajr')*60}
  const diff=nsec-secs,hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
- const pc=$('#p-count');if(pc&&window.__prayOK!==false)pc.textContent=ar(pad2(hh)+':'+pad2(mm)+':'+pad2(ss));
- const np=$('#next-pray');if(np&&window.__prayOK!==false)np.textContent=(lang==='en'?'Next prayer: ':'الصلاة القادمة: ')+(lang==='en'?EN_NAMES[nk]:NAMES[nk])+' — '+(PRAY[nk]?ar(PRAY[nk]):'');
- $$('#pray div').forEach(x=>x.classList.toggle('on',x.dataset.p===nk))}
+ const pc=$('#p-count');if(pc&&!window.__prayOwned)pc.textContent=ar(pad2(hh)+':'+pad2(mm)+':'+pad2(ss));
+ const np=$('#next-pray');if(np&&!window.__prayOwned)np.textContent=(lang==='en'?'Next prayer: ':'الصلاة القادمة: ')+(lang==='en'?EN_NAMES[nk]:NAMES[nk])+' — '+(PRAY[nk]?ar(PRAY[nk]):'');
+ if(!window.__prayOwned)$$('#pray div').forEach(x=>x.classList.toggle('on',x.dataset.p===nk))}
 setInterval(tickLive,1000);tickLive();paintSky();setInterval(paintSky,20000);
 (function(){const box=$('#sky-stars');if(!box)return;let h='';for(let i=0;i<90;i++){const x=(Math.random()*100).toFixed(2),y=(Math.random()*62).toFixed(2),r=(Math.random()*1.5+0.7).toFixed(1),d=(Math.random()*3).toFixed(1);h+='<i style="left:'+x+'%;top:'+y+'%;width:'+r+'px;height:'+r+'px;animation-delay:'+d+'s"></i>'}box.innerHTML=h})();
 (function(){const sc=document.querySelector('.portal-screen');if(!sc)return;
@@ -1590,46 +1590,12 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
 </script>
 
 <script>
-/* v2: countdown ring, next-prayer name+time, header search toggle, live radio */
+/* prayer module: owns the times, the countdown, the city picker — live from Aladhan only */
 (function(){
+ "use strict";
+ window.__prayOwned=true;
  var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
- function marks(){var o=['fajr','sunrise','dhuhr','asr','maghrib','isha'],m=[];
-  o.forEach(function(k){var v=(typeof PRAY!=='undefined'&&PRAY[k])||'00:00';var p=String(v).split(':');m.push({k:k,s:(+p[0]||0)*3600+(+p[1]||0)*60,t:String(v)})});return m}
- function pad2(n){return String(n).length<2?'0'+n:String(n)}
- function tick(){
-  if(window.__prayOK===false){return}
-  var d=new Date(),secs=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),ms=marks();
-  var prev=null,next=null;
-  for(var i=0;i<ms.length;i++){if(ms[i].s<=secs)prev=ms[i];else{next=ms[i];break}}
-  if(!next){next=ms[0];}
-  var prevS=prev?prev.s:next.s-86400,total=Math.max(60,next.s-prevS);
-  var pct=Math.max(0,Math.min(1,(secs-prevS)/total));
-  var fg=document.getElementById('rg-fg');if(fg)fg.setAttribute('stroke-dashoffset',String(276.5*(1-pct)));
-  var pn=document.getElementById('p-name');if(pn)pn.textContent=NAMES[next.k]||'';
-  var pt=document.getElementById('p-time');if(pt)pt.textContent=next.t;
-  var hn=document.getElementById('hdr-date');if(hn)hn.textContent=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
- }
- tick();setInterval(tick,1000);
- try{if(/[?&]night=1/.test(location.search)){document.documentElement.dataset.night='on'}}catch(e){}
- function syncResume(){var l=document.getElementById('resume-last'),c=document.getElementById('cont-last');
-  var v=c?c.textContent:'';if(l&&v)l.textContent=v}
- syncResume();setInterval(syncResume,2500);
- var sb=document.getElementById('btn-hsearch'),hs=document.getElementById('hsearch');
- if(sb&&hs)sb.addEventListener('click',function(){var on=hs.hasAttribute('hidden');if(on)hs.removeAttribute('hidden');else hs.setAttribute('hidden','');sb.setAttribute('aria-expanded',on?'true':'false');if(on){var q=document.getElementById('q');if(q)setTimeout(function(){q.focus()},80)}});
- var rb=document.getElementById('radio-btn'),ra=document.getElementById('radio-a');
- if(rb&&ra)rb.addEventListener('click',function(){
-  var lab=rb.querySelector('span');
-  if(ra.paused){var pr=ra.play();if(pr&&pr.catch)pr.catch(function(){if(typeof toast==='function')toast('البث مش راضي يشتغل — جرّب تاني');});
-   rb.setAttribute('aria-pressed','true');if(lab)lab.textContent='إيقاف الإذاعة';
-   if(ra.addEventListener)ra.addEventListener('playing',function(){rb.setAttribute('aria-pressed','true')},{once:true});
-  }else{ra.pause();rb.setAttribute('aria-pressed','false');if(lab)lab.textContent='شغّل الإذاعة'}
- });
-})();
-</script>
-
-<script>
-/* prayer times: live from Aladhan only — city explicit, date shown, no silent fallback */
-(function(){
+ var ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
  var CITIES=[
   {n:'القاهرة',la:30.0444,lo:31.2357,m:5},
   {n:'الإسكندرية',la:31.2001,lo:29.9187,m:5},
@@ -1654,40 +1620,60 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
   {n:'نيويورك',la:40.7128,lo:-74.006,m:2},
   {n:'تورونتو',la:43.6532,lo:-79.3832,m:2}
  ];
- var KEY='jz.city';
- var sel=document.getElementById('city-sel');
- var idx=0;try{idx=parseInt(localStorage.getItem(KEY)||'0',10)||0}catch(e){}
- if(idx<0||idx>=CITIES.length)idx=0;
- if(sel){CITIES.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=x.n;sel.appendChild(o)});sel.value=String(idx);
-  sel.addEventListener('change',function(){idx=parseInt(sel.value,10)||0;try{localStorage.setItem(KEY,String(idx))}catch(e){} load()})}
- function el(id){return document.getElementById(id)}
- function setCityLabels(name){
-  var a=el('city-tag'),b=el('city-tag2');
-  if(a)a.textContent='مواقيت '+name; if(b)b.textContent=name;
+ var KEY='jz.city', T={}, loaded=false, idx=0;
+ try{idx=parseInt(localStorage.getItem(KEY)||'0',10)||0}catch(e){}
+ if(!(idx>=0&&idx<CITIES.length))idx=0;
+ function el(i){return document.getElementById(i)}
+ function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+ function mins(v){if(!v)return null;var p=String(v).split(':');return (+p[0])*60+(+p[1])}
+ function pad2(n){return (n<10?'0':'')+n}
+ function nextKey(){var now=new Date(),cur=now.getHours()*60+now.getMinutes();
+  for(var i=0;i<ORDER.length;i++){var m=mins(T[ORDER[i]]);if(m!=null&&m>cur)return ORDER[i]}
+  return ORDER[0]}
+ function paint(){
+  var nk=nextKey();
+  ORDER.forEach(function(k){
+   var cell=document.querySelector('#pray [data-p="'+k+'"]');if(!cell)return;
+   var b=cell.querySelector('b');if(b)b.textContent=(loaded&&T[k])?ar(String(T[k]).slice(0,5)):'—';
+   cell.classList.toggle('on',loaded&&k===nk);
+  });
+  var np=el('next-pray');
+  if(np)np.textContent=(loaded&&T[nk])?('الصلاة القادمة: '+NAMES[nk]+' — '+ar(String(T[nk]).slice(0,5))):'—';
+  var pn=el('p-name');if(pn)pn.textContent=loaded?NAMES[nk]:'—';
+  var pt=el('p-time');if(pt)pt.textContent=(loaded&&T[nk])?ar(String(T[nk]).slice(0,5)):'—';
+  var pc=el('p-count');
+  if(pc){
+   if(!loaded){pc.textContent='--:--:--'}
+   else{
+    var now=new Date(),secs=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+    var list=ORDER.map(function(k){return {k:k,s:(mins(T[k])||0)*60}}).filter(function(x){return x.s>0});
+    var nx=null,pv=0;
+    for(var i=0;i<list.length;i++){if(list[i].s>secs){nx=list[i];break}}
+    if(!nx){nx={k:list[0].k,s:list[0].s+86400}}
+    for(var j=0;j<list.length;j++){if(list[j].s<=secs)pv=list[j].s}
+    var total=Math.max(60,nx.s-pv),diff=Math.max(0,nx.s-secs);
+    var hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
+    pc.textContent=ar(pad2(hh)+':'+pad2(mm)+':'+pad2(ss));
+    var fg=el('rg-fg');
+    if(fg)fg.setAttribute('stroke-dashoffset',String(276.5*(1-Math.max(0,Math.min(1,(secs-pv)/total)))));
+   }
+  }
  }
- function fail(){
-  window.__prayOK=false;
-  ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){if(typeof PRAY!=='undefined')PRAY[k]=''});
-  var box=document.getElementById('pray');
-  if(box){Array.prototype.forEach.call(box.querySelectorAll('b'),function(b){b.textContent='—'});Array.prototype.forEach.call(box.querySelectorAll('div'),function(d){d.classList.remove('on')})}
-  var pc=el('p-count');if(pc)pc.textContent='--:--:--';
-  var pn=el('p-name');if(pn)pn.textContent='—';
-  var pt=el('p-time');if(pt)pt.textContent='—';
-  var np=el('next-pray');if(np)np.textContent='تعذّر جلب مواقيت اليوم — مش بنعرض جدول قديم كأنه حي.';
-  var st=el('pray-status');if(st)st.textContent='المواقيت مش متاحة دلوقتي.';
+ function fail(msg){
+  loaded=false;T={};
+  paint();
+  var st=el('pray-status');if(st)st.textContent=msg||'المواقيت مش متاحة دلوقتي — بنحاول تاني.';
   var dt=el('pray-date');if(dt)dt.textContent='—';
   var er=el('pray-err');if(er)er.removeAttribute('hidden');
   var fg=el('rg-fg');if(fg)fg.setAttribute('stroke-dashoffset','276.5');
  }
  function ok(j){
-  try{
-   var t=j&&j.data&&j.data.timings;if(!t){fail();return}
-   window.__prayOK=true;
-   window.PRAY.fajr=t.Fajr;window.PRAY.sunrise=t.Sunrise;window.PRAY.dhuhr=t.Dhuhr;window.PRAY.asr=t.Asr;window.PRAY.maghrib=t.Maghrib;window.PRAY.isha=t.Isha;
-   if(typeof drawPray==='function')drawPray();
-   if(typeof nextPray==='function')nextPray();
+  var t=j&&j.data&&j.data.timings;
+  if(!t){fail('الرد وصل بدون مواقيت — تعذّر العرض.');return}
+  T={fajr:t.Fajr,sunrise:t.Sunrise,dhuhr:t.Dhuhr,asr:t.Asr,maghrib:t.Maghrib,isha:t.Isha};
+  loaded=true;paint();
   var st=el('pray-status');
-  if(st)st.textContent='مواقيت '+CITIES[idx].n+' — الفجر '+t.Fajr+' · محدّثة الآن من Aladhan.';
+  if(st)st.textContent='مواقيت '+CITIES[idx].n+' — الفجر '+ar(String(T.fajr).slice(0,5))+' · لايف من Aladhan.';
   try{
    var g=(j.data.date&&j.data.date.gregorian)||{},h=(j.data.date&&j.data.date.hijri)||{};
    var wk=(g.weekday&&(g.weekday.ar||g.weekday))||'',mo=(g.month&&(g.month.ar||g.month))||'';
@@ -1695,21 +1681,40 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
    if(dt)dt.textContent='مواقيت '+wk+' '+g.day+' '+mo+' '+g.year+(h.date?' — '+h.day+' '+h.month.ar+' '+h.year+' هـ':'');
   }catch(e){}
   var er=el('pray-err');if(er)er.setAttribute('hidden','');
-  }catch(e){
-   var st2=el('pray-status');if(st2)st2.textContent='خطأ في قراءة المواقيت: '+e.message;
-   fail();
-  }
  }
  function load(){
-  var c=CITIES[idx];setCityLabels(c.n);
+  var c=CITIES[idx];
+  var a=el('city-tag'),b=el('city-tag2');
+  if(a)a.textContent='مواقيت '+c.n; if(b)b.textContent=c.n;
   var er=el('pray-err');if(er)er.setAttribute('hidden','');
   var st=el('pray-status');if(st)st.textContent='بيتجيب مواقيت '+c.n+' من Aladhan…';
   var d=new Date(),dmy=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
   var url='https://api.aladhan.com/v1/timings/'+dmy+'?latitude='+encodeURIComponent(c.la)+'&longitude='+encodeURIComponent(c.lo)+'&method='+c.m;
-  fetch(url).then(function(r){if(!r.ok)throw new Error('network '+r.status);return r.json()}).then(ok).catch(fail);
+  fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+   .then(ok).catch(function(e){fail('تعذّر جلب مواقيت اليوم ('+e.message+').')});
+ }
+ var sel=el('city-sel');
+ if(sel){
+  CITIES.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=x.n;sel.appendChild(o)});
+  sel.value=String(idx);
+  sel.addEventListener('change',function(){idx=parseInt(sel.value,10)||0;try{localStorage.setItem(KEY,String(idx))}catch(e){} load()});
  }
  var rb=el('pray-retry');if(rb)rb.addEventListener('click',load);
- load();
+ var sb=el('btn-hsearch'),hs=el('hsearch');
+ if(sb&&hs)sb.addEventListener('click',function(){
+  var on=hs.hasAttribute('hidden');
+  if(on)hs.removeAttribute('hidden');else hs.setAttribute('hidden','');
+  sb.setAttribute('aria-expanded',on?'true':'false');
+  if(on){var q=el('q');if(q)setTimeout(function(){q.focus()},80)}
+ });
+ var rbtn=el('radio-btn'),ra=el('radio-a');
+ if(rbtn&&ra)rbtn.addEventListener('click',function(){
+  var lab=rbtn.querySelector('span');
+  if(ra.paused){var pr=ra.play();if(pr&&pr.catch)pr.catch(function(){if(typeof toast==='function')toast('البث مش راضي يشتغل — جرّب تاني')});
+   rbtn.setAttribute('aria-pressed','true');if(lab)lab.textContent='إيقاف الإذاعة';
+  }else{ra.pause();rbtn.setAttribute('aria-pressed','false');if(lab)lab.textContent='شغّل الإذاعة'}
+ });
+ paint();load();setInterval(paint,1000);
 })();
 </script>
 </body>
