@@ -6,6 +6,7 @@
 <title>جَنَّة القرءان — بوابة القرآن والسنّة والذكر</title>
 <meta name="description" content="بوابة واحدة تجمع المصحف والتفسير والحديث والذكر والتعلّم — مجانية، بلا إعلانات، وتعمل بلا إنترنت.">
 <meta name="theme-color" content="#0E4F49">
+<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -305,6 +306,12 @@ body.hasplayer{padding-bottom:68px}
   .brand h1{font-size:1.26rem}
   .brand .tag{font-size:.7rem;line-height:1.6}
   .brand .mark{width:52px;height:52px}
+  .topbar .wrap{flex-wrap:nowrap;justify-content:space-between;gap:.15rem;min-height:52px}
+  .navctl,.tools{flex-wrap:nowrap}
+  .navctl a[title="أعلى الصفحة"],.navctl a[title="أسفل الصفحة"],.tools .pop,.preview-pill,#btn-install,#btn-share,#btn-elder{display:none!important}
+  .navctl a,.tb{font-size:.72rem;padding:.28rem .38rem;min-height:40px;gap:.22rem;white-space:nowrap}
+  .navctl a .lbl,.tb .lbl{display:inline;font-weight:700}
+  .navctl a .ic,.tb .ic{width:15px;height:15px}
   .hero .cta .btn:first-child{flex:1 1 100%}
   .hero .cta .btn{flex:1 1 46%}
   .cell .v{font-size:1.2rem}
@@ -329,6 +336,24 @@ body.hasplayer{padding-bottom:68px}
   .sec-head{margin-bottom:.8rem}
   .card .v{font-size:.98rem}
 }
+
+/* mobile tools drawer */
+.drawer{position:fixed;inset:0;background:rgba(4,20,18,.55);display:none;z-index:85;align-items:flex-end}
+.drawer.on{display:flex}
+.dbox{background:var(--card);width:100%;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:1rem 1rem 1.5rem;box-shadow:var(--shadow-lg);max-height:84vh;overflow:auto}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.2rem}
+.dhead b{font-family:var(--kufi);font-size:1.05rem;color:var(--brand)}
+.dhead button{background:var(--brand-3);border:0;color:var(--brand);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.dnote{font-size:.74rem;color:var(--gold-ink);font-weight:600;margin:.1rem 0 .2rem}
+.dsec{font-size:.74rem;font-weight:700;color:var(--gold-ink);margin:.75rem 0 .35rem}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.dbtn{display:flex;align-items:center;gap:.5rem;background:var(--brand-3);border:1px solid var(--line);color:var(--brand);border-radius:12px;padding:.65rem .6rem;font-size:.88rem;font-weight:700;min-height:50px;text-align:start;font-family:inherit}
+.dbtn .ic{width:19px;height:19px;flex:none}
+.dbtn .sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);flex:none}
+.dbtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#btn-tools{display:none}
+@media (max-width:640px){#btn-tools{display:inline-flex}}
+@media (min-width:641px){.drawer{display:none!important}}
 @media print{.topbar,.doors,.menu,.toast,.preview-pill,.player{display:none}}
 </style>
 <style>
@@ -410,6 +435,7 @@ body.hasplayer{padding-bottom:68px}
         </div>
       </span>
       <button class="tb" id="btn-night" title="الوضع الليلي"><svg class="ic"><use href="#i-moon"/></svg><span class="lbl">ليلي</span></button>
+      <button class="tb" id="btn-tools" aria-expanded="false" aria-haspopup="dialog" title="كل الأدوات"><svg class="ic"><use href="#i-tools"/></svg><span class="lbl">أدوات</span></button>
       <button class="tb" id="btn-elder" title="وضع كبار السن: خط وأزرار أكبر"><svg class="ic"><use href="#i-elder"/></svg><span class="lbl">كبار السن</span></button>
       <span class="pop"><button class="tb" id="btn-lang" aria-expanded="false" aria-haspopup="true" title="لغة الموقع"><svg class="ic"><use href="#i-globe"/></svg><span class="lbl" id="lang-lbl">العربية</span></button>
         <div class="menu" id="menu-lang" role="menu">
@@ -790,6 +816,41 @@ body.hasplayer{padding-bottom:68px}
     <div id="sheet-b"></div>
   </div>
 </div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="أدوات الموقع">
+  <div class="dbox">
+    <div class="dhead"><b>أدوات الموقع</b><button id="drawer-x" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="dnote">دي معاينة تصميم — مش الموقع المنشور.</p>
+    <div class="dsec">التنقل</div>
+    <div class="dgrid">
+      <a class="dbtn" href="#top" data-dclose><svg class="ic"><use href="#i-up"/></svg>أعلى الصفحة</a>
+      <a class="dbtn" href="#bottom" data-dclose><svg class="ic"><use href="#i-down"/></svg>أسفل الصفحة</a>
+    </div>
+    <div class="dsec">لون الموقع</div>
+    <div class="dgrid">
+      <button class="dbtn" data-dtheme="turquoise"><span class="sw" style="background:linear-gradient(135deg,#12786E,#0A3C38)"></span>فيروزي</button>
+      <button class="dbtn" data-dtheme="sky"><span class="sw" style="background:linear-gradient(135deg,#1B7DA6,#0A3850)"></span>سماوي</button>
+      <button class="dbtn" data-dtheme="emerald"><span class="sw" style="background:linear-gradient(135deg,#1A5C3F,#072B20)"></span>زمردي</button>
+      <button class="dbtn" data-dtheme="bronze"><span class="sw" style="background:linear-gradient(135deg,#8A6A3C,#452F19)"></span>برونزي</button>
+    </div>
+    <div class="dsec">النص والعرض</div>
+    <div class="dgrid">
+      <button class="dbtn" id="d-zoom"><svg class="ic"><use href="#i-font"/></svg>حجم الخط</button>
+      <button class="dbtn" id="d-elder"><svg class="ic"><use href="#i-elder"/></svg>كبار السن</button>
+      <button class="dbtn" id="d-night"><svg class="ic"><use href="#i-moon"/></svg>ليلي</button>
+      <button class="dbtn" id="d-auto"><svg class="ic"><use href="#i-sun"/></svg>ليلي تلقائي</button>
+    </div>
+    <div class="dsec">اللغة</div>
+    <div class="dgrid">
+      <button class="dbtn" data-dlang="ar">العربية</button>
+      <button class="dbtn" data-dlang="en">English</button>
+    </div>
+    <div class="dsec">التطبيق</div>
+    <div class="dgrid">
+      <button class="dbtn" id="d-install"><svg class="ic"><use href="#i-dl"/></svg>تثبيت التطبيق</button>
+      <button class="dbtn" id="d-share"><svg class="ic"><use href="#i-share"/></svg>مشاركة الموقع</button>
+    </div>
+  </div>
+</div>
 <div class="player" id="player" aria-label="مشغل الإذاعة">
   <button class="pp" id="pp" aria-label="تشغيل / إيقاف"><svg class="ic"><use href="#i-play"/></svg></button>
   <div class="pinfo"><b id="pname">المنشاوي</b><small id="pstate">بث مباشر — إذاعة مرتلة</small></div>
@@ -920,9 +981,33 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-copy]');if(c){copyText(c.dataset.copy).then(()=>toast('تم النسخ')).catch(()=>toast('مقدرتش أنسخ'));return}
  const b=e.target.closest('[data-bm]');if(b){const [t,ref]=b.dataset.bm.split('|');if(!bm.some(x=>x.t===t)){bm.unshift({t,ref});store.set('bm',bm);drawBm();toast('اتحفظ في محفوظاتي')}else{toast('محفوظ عندك بالفعل')}return}
 });
-$('#btn-share').addEventListener('click',()=>{const d={title:'جَنَّة القرءان',text:'بوابة القرآن والسنّة والذكر',url:location.href};
- if(navigator.share){navigator.share(d).catch(()=>{})}else{copyText(location.href).then(()=>toast('تم نسخ رابط البوابة'))}});
-$('#btn-install').addEventListener('click',()=>{const s=SHEETS.install;openSheet(s.t,s.b)});
+function shareSite(){const d={title:'جَنَّة القرءان',text:'بوابة القرآن والسنّة والذكر',url:location.href};
+ if(navigator.share){navigator.share(d).catch(()=>{})}else{copyText(location.href).then(()=>toast('تم نسخ رابط البوابة'))}}
+function openInstall(){const s=SHEETS.install;openSheet(s.t,s.b)}
+$('#btn-share').addEventListener('click',shareSite);
+$('#btn-install').addEventListener('click',openInstall);
+/* tools drawer (mobile) */
+const drawer=$('#drawer');
+function syncDrawer(){
+ $$('.dbtn[data-dtheme]').forEach(b=>b.classList.toggle('on',b.dataset.dtheme===root.dataset.theme));
+ $$('.dbtn[data-dlang]').forEach(b=>b.classList.toggle('on',(b.dataset.dlang==='en')===(lang==='en')));
+ $('#d-elder').classList.toggle('on',root.dataset.elder==='on');
+ $('#d-night').classList.toggle('on',root.dataset.night==='on'&&nightMode!=='auto');
+ $('#d-auto').classList.toggle('on',nightMode==='auto')}
+function openDrawer(){drawer.classList.add('on');$('#btn-tools').setAttribute('aria-expanded','true');syncDrawer()}
+function closeDrawer(){drawer.classList.remove('on');$('#btn-tools').setAttribute('aria-expanded','false')}
+$('#btn-tools').addEventListener('click',e=>{e.stopPropagation();openDrawer()});
+$('#drawer-x').addEventListener('click',closeDrawer);
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('[data-dclose]'))closeDrawer()});
+$$('.dbtn[data-dtheme]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.dtheme);syncDrawer();toast('لون الموقع اتغير')}));
+$$('.dbtn[data-dlang]').forEach(b=>b.addEventListener('click',()=>{applyLang(b.dataset.dlang);syncDrawer();toast(b.dataset.dlang==='en'?'Language: English':'اللغة: العربية')}));
+$('#d-zoom').addEventListener('click',()=>{const z=+root.dataset.zoom;applyZoom(z>=4?1:z+1);toast('حجم الخط: '+['صغير','عادي','كبير','أكبر'][+root.dataset.zoom-1])});
+$('#d-elder').addEventListener('click',()=>{applyElder(root.dataset.elder!=='on');syncDrawer();toast(root.dataset.elder==='on'?'وضع كبار السن: مفعّل':'وضع كبار السن: متوقف')});
+$('#d-night').addEventListener('click',()=>{nightMode=root.dataset.night==='on'?'off':'on';store.set('nightMode',nightMode);applyNight();syncDrawer();toast(root.dataset.night==='on'?'الوضع الليلي: مفعّل':'الوضع الليلي: متوقف')});
+$('#d-auto').addEventListener('click',()=>{nightMode='auto';store.set('nightMode','auto');applyNight();syncDrawer();toast('الوضع الليلي: تلقائي مع الغروب')});
+$('#d-install').addEventListener('click',()=>{closeDrawer();openInstall()});
+$('#d-share').addEventListener('click',()=>{closeDrawer();shareSite()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
 /* ---------- tasbeeh ---------- */
 let tasb=store.get('tasb',0);
