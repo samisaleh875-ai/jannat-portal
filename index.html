@@ -1685,7 +1685,13 @@ $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);
     var d0=new Date(+parts[2],(+parts[1])-1,+parts[0]);
     line=d0.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
    }catch(e2){line=wk+' '+g.day+' '+mo+' '+g.year}
-   if(dt)dt.textContent='مواقيت '+line+(h.date?' — '+hd+' '+hm+' '+hy+' هـ':'');
+   var hline='';
+   try{
+    var hp=String(h.date||'').split('-');
+    var hd0=new Date(+hp[2],(+hp[1])-1,+hp[0]);
+    hline=hd0.toLocaleDateString('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
+   }catch(e3){hline=h.date?(hd+' '+hm+' '+hy):''}
+   if(dt)dt.textContent='مواقيت '+line+(hline?' — '+hline+' هـ':'');
   }catch(e){}
   var er=el('pray-err');if(er)er.setAttribute('hidden','');
  }
