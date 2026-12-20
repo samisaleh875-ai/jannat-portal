@@ -583,7 +583,9 @@ body{background:var(--paper);color:var(--ink)}
 .ring.big .rgbg,.ring.big .rgfg{stroke-width:8}
 .ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;writing-mode:horizontal-tb;width:100%;height:100%;transform:none!important;rotate:none!important}
 .ringt b{display:block;width:100%;font-size:.6rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.ringt span{display:block;width:100%;font-size:.52rem;color:var(--ink2);font-weight:800}
+.ringt span{display:inline;font-size:.52rem;color:var(--ink2);font-weight:800}
+.ringt b span{display:inline;font-size:.7rem;color:var(--ink)}
+.cd{display:block;font-style:normal;font-size:.8rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:.1rem;white-space:nowrap}
 .cityrow{display:flex;align-items:center;gap:.4rem;margin-top:.45rem}
 .cityrow span{font-size:.66rem;font-weight:900;color:var(--ink2)}
 .cityrow select{flex:1;min-width:0;font:inherit;font-size:.74rem;font-weight:900;color:var(--ink);background:var(--paper2);border:1px solid var(--hair2);border-radius:10px;padding:.3rem .45rem;min-height:34px}
@@ -1073,10 +1075,10 @@ body{background:var(--paper);color:var(--ink)}
   <article class="card lux" id="ptimes">
     <div class="ch"><svg class="ic"><use href="#i-clock"/></svg><h3>مواقيت الصلاة</h3><span class="tag2" id="city-tag2">القاهرة</span></div>
     <div class="ptrow">
-      <div class="pt-t"><b id="p-name">—</b><span id="p-time">—</span></div>
+      <div class="pt-t"><b id="p-name">—</b><span id="p-time">—</span><em class="cd" id="p-count">—</em></div>
       <div class="ring">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rgbg"/><circle cx="50" cy="50" r="44" class="rgfg" id="rg-fg"/></svg>
-        <div class="ringt"><b id="p-count">—</b><span>باقي</span></div>
+        <div class="ringt"><span>باقي</span></div>
       </div>
     </div>
     <label class="cityrow" for="city-sel"><span>المدينة</span><select id="city-sel" aria-label="اختر مدينة المواقيت"></select></label>
