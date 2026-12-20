@@ -465,6 +465,215 @@ body.hasplayer{padding-bottom:68px}
 .dh{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;margin-top:.8rem}
 .dh .t{font-family:var(--naskh);font-size:1rem;color:var(--ink);flex:1 1 240px}
 .dh .num{font-family:var(--kufi);font-size:1.25rem;color:var(--brand);min-width:2.5ch;text-align:center}
+
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hdr-in{animation:riseIn .6s ease both}
+.hero-title{animation:riseIn .7s .08s ease both}
+.hero-live{animation:riseIn .7s .16s ease both}
+.stat{animation:riseIn .6s ease both}
+.stat:nth-child(1){animation-delay:.2s}.stat:nth-child(2){animation-delay:.26s}.stat:nth-child(3){animation-delay:.32s}.stat:nth-child(4){animation-delay:.38s}
+.col-main .c2,.col-side .c2,.strip2 .c2{animation:riseIn .65s ease both}
+.col-main .c2:nth-child(1){animation-delay:.3s}.col-main .c2:nth-child(2){animation-delay:.38s}.col-main .c2:nth-child(3){animation-delay:.46s}.col-main .c2:nth-child(4){animation-delay:.54s}
+.col-side .c2:nth-child(1){animation-delay:.36s}.col-side .c2:nth-child(2){animation-delay:.44s}.col-side .c2:nth-child(3){animation-delay:.52s}
+.strip2 .c2:nth-child(1){animation-delay:.6s}.strip2 .c2:nth-child(2){animation-delay:.66s}.strip2 .c2:nth-child(3){animation-delay:.72s}
+@media (prefers-reduced-motion: reduce){.hdr-in,.hero-title,.hero-live,.stat,.c2{animation:none!important}.wave i,.conn i,.badge-live i{animation:none!important}}
+/* ============ v2 first screen: بوابة القرآن الرقمية اليومية ============ */
+.sky2{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,var(--page) 0%,var(--page-2) 55%,var(--page) 100%)}
+.sky2 .pat{position:absolute;inset:-6%;opacity:.55;background-image:radial-gradient(circle at 50% 50%,rgba(15,118,110,.10) 1px,transparent 1.4px);background-size:24px 24px}
+.sky2 .glow{position:absolute;top:-22%;inset-inline-end:-12%;width:74vw;height:74vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.20),transparent 66%);filter:blur(8px)}
+.sky2 .glow.g2{top:auto;bottom:-30%;inset-inline-end:auto;inset-inline-start:-16%;background:radial-gradient(circle,rgba(245,158,11,.14),transparent 66%)}
+[data-night="on"] .sky2{background:linear-gradient(180deg,#0B1120 0%,#0C1B26 50%,#0B1120 100%)}
+[data-night="on"] .sky2 .pat{opacity:.8;background-image:radial-gradient(circle at 50% 50%,rgba(20,184,166,.16) 1px,transparent 1.5px);background-size:26px 26px}
+[data-night="on"] .sky2 .glow{background:radial-gradient(circle,rgba(20,184,166,.30),transparent 64%)}
+[data-night="on"] .sky2 .glow.g2{background:radial-gradient(circle,rgba(245,158,11,.20),transparent 62%)}
+
+.hero2{position:relative;z-index:2;padding:.5rem .55rem 0}
+.hdr2{max-width:1240px;margin:0 auto}
+.hdr-in{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+ background:linear-gradient(135deg,var(--brand-4) 0%,var(--brand) 62%,#0E8A80 100%);
+ border:1px solid var(--line-gold);border-radius:18px;padding:.45rem .6rem;box-shadow:0 10px 30px rgba(11,74,69,.28)}
+[data-night="on"] .hdr-in{background:linear-gradient(135deg,#0A1A2B 0%,#10263A 60%,#0F2E3A 100%);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.brand2{display:flex;align-items:center;gap:.5rem;color:#F7EEDC;text-decoration:none;min-width:0}
+.mark2{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.bt2{display:grid;line-height:1.25;min-width:0}
+.bt2 b{font-family:var(--kufi);font-size:1.02rem;color:#FBF3E0;white-space:nowrap}
+.bt2 i{font-style:normal;font-size:.62rem;color:#CFE4DE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdrnav{display:flex;align-items:center;gap:.1rem;flex-wrap:wrap;margin-inline-start:auto}
+.hdrnav a{color:#EAF5F1;text-decoration:none;font-size:.8rem;font-weight:700;padding:.4rem .55rem;border-radius:99px;white-space:nowrap}
+.hdrnav a:hover{background:rgba(255,255,255,.12)}
+.hdrnav a.on{background:var(--gold);color:#2A1F07}
+.hdr-r{display:flex;align-items:center;gap:.3rem}
+.conn{display:inline-flex;align-items:center;gap:.32rem;font-size:.66rem;font-weight:800;color:#D8F5EE;background:rgba(20,184,166,.22);border:1px solid rgba(20,184,166,.5);border-radius:99px;padding:.22rem .55rem;white-space:nowrap}
+.conn i{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.65)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hic{display:inline-flex;align-items:center;gap:.28rem;background:rgba(255,255,255,.10);border:1px solid rgba(231,211,161,.35);color:#F7EEDC;border-radius:11px;padding:.34rem .5rem;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;text-decoration:none;min-height:36px}
+.hic:hover{background:rgba(255,255,255,.2)}
+.hic .ic{width:16px;height:16px}
+.hsearch{max-width:1240px;margin:.45rem auto 0;padding:0 .2rem}
+.toolrow{max-width:1240px;margin:.4rem auto 0}
+.hdr2 .topbar{background:transparent;color:#EAF5F1;font-size:.72rem}
+.hdr2 .topbar .wrap{padding:0;max-width:none;min-height:0;gap:.35rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.hdr2 .topbar .wrap::-webkit-scrollbar{display:none}
+.hdr2 .navctl a,.hdr2 .tb{color:#E8F3EF;border-color:rgba(231,211,161,.30);white-space:nowrap}
+.hdr2 .tb[aria-expanded="true"]{background:var(--gold);color:#2A1F07}
+
+.hero-in{max-width:1240px;margin:0 auto;padding:1.05rem .3rem .2rem;text-align:center}
+.hero-title{font-family:var(--kufi);font-size:clamp(1.55rem,4.6vw,3.15rem);line-height:1.3;margin:0;
+ background:linear-gradient(175deg,var(--brand) 0%,var(--brand-2) 52%,var(--gold) 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 10px rgba(15,118,110,.22))}
+[data-night="on"] .hero-title{background:linear-gradient(175deg,#7FE3D6 0%,#34D3BE 45%,#FBBF24 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(20,184,166,.45))}
+.hero-sub{font-size:.86rem;color:var(--ink-2);margin:.4rem auto 0;max-width:44ch;line-height:1.85}
+.hero-live{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-top:.6rem}
+.badge-live{display:inline-flex;align-items:center;gap:.3rem;background:#DC2626;color:#fff;font-size:.66rem;font-weight:800;border-radius:99px;padding:.22rem .6rem}
+.badge-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hsep{width:1px;height:14px;background:var(--line)}
+.hl{font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.hclock{font-size:.95rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+[data-night="on"] .hclock{color:#7FE3D6}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:.85rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.5rem .3rem;display:grid;justify-items:center;gap:.06rem;box-shadow:var(--shadow)}
+.stat .ic{width:19px;height:19px;color:var(--brand-2);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stat b{font-family:var(--kufi);font-size:1.2rem;color:var(--brand);line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:.66rem;color:var(--ink-2);font-weight:800}
+[data-night="on"] .stat{background:rgba(30,41,59,.72);border-color:rgba(20,184,166,.24);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+[data-night="on"] .stat b{color:#FBBF24}
+.statnote{font-size:.62rem;color:var(--ink-3);margin-top:.4rem;font-weight:700}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:.6rem;padding-top:.7rem;padding-bottom:.2rem;align-items:start}
+.col-main,.col-side{display:grid;gap:.6rem;min-width:0}
+.c2{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.72rem .8rem;box-shadow:var(--shadow)}
+.c2::after{content:"";position:absolute;inset-inline-end:-34px;top:-34px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.13),transparent 70%);pointer-events:none}
+[data-night="on"] .c2{background:rgba(30,41,59,.74);border-color:rgba(20,184,166,.24);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+[data-night="on"] .c2::after{background:radial-gradient(circle,rgba(20,184,166,.22),transparent 70%)}
+.c2h{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
+.c2h .ic{width:18px;height:18px;color:var(--brand);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c2h h3{margin:0;font-family:var(--kufi);font-size:.9rem;color:var(--brand)}
+[data-night="on"] .c2h .ic{color:#34D3BE}
+[data-night="on"] .c2h h3{color:#8FEADD}
+.tag2{margin-inline-start:auto;font-size:.6rem;font-weight:800;color:var(--brand-4);background:var(--brand-3);padding:.12rem .45rem;border-radius:99px;white-space:nowrap}
+.tag2.soon2{background:rgba(245,158,11,.16);color:#8A5A05}
+[data-night="on"] .tag2{background:rgba(20,184,166,.18);color:#9FF0E4}
+[data-night="on"] .tag2.soon2{background:rgba(245,158,11,.2);color:#FBBF24}
+.live2{display:inline-flex;align-items:center;gap:.25rem;background:rgba(220,38,38,.12);color:#B91C1C}
+.live2 i{width:6px;height:6px;border-radius:50%;background:#DC2626;animation:blink 1.6s infinite}
+.c2p{font-size:.76rem;color:var(--ink-2);line-height:1.8;margin:.1rem 0 .35rem}
+.c2n{font-size:.68rem;color:var(--ink-2);line-height:1.7;margin-top:.35rem}
+.c2n b{color:var(--brand)}
+.src2{font-size:.6rem;color:var(--ink-3)}
+.c2f{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.55rem}
+.c2 .pray{grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;margin:.1rem 0 .2rem}
+.c2 .pray div{background:var(--brand-3);border-radius:10px;padding:.3rem .15rem;font-size:.66rem;font-weight:800;color:var(--brand-4);text-align:center}
+.c2 .pray div b{display:block;font-size:.98rem;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.5}
+.c2 .pray div.on{background:linear-gradient(135deg,var(--gold),var(--accent));color:#2A1F07;box-shadow:0 6px 16px rgba(245,158,11,.3)}
+.c2 .pray div.on b{color:#2A1F07}
+[data-night="on"] .c2 .pray div{background:rgba(255,255,255,.06);color:#BFD6D0}
+[data-night="on"] .c2 .pray div b{color:#F7EEDC}
+[data-night="on"] .c2 .pray div.on{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#2A1F07}
+[data-night="on"] .c2 .pray div.on b{color:#2A1F07}
+.tracks{display:flex;gap:.3rem;flex-wrap:wrap}
+.track{display:inline-flex;align-items:center;gap:.25rem;font-size:.7rem;font-weight:800;color:var(--brand);background:var(--brand-3);border-radius:99px;padding:.24rem .55rem}
+.track .ic{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9}
+[data-night="on"] .track{background:rgba(20,184,166,.16);color:#9FF0E4}
+.books{list-style:none;margin:0;padding:0;display:grid;gap:.28rem}
+.books li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:var(--page-2);border:1px solid var(--line-2);border-radius:10px;padding:.3rem .55rem;font-size:.78rem}
+.books li b{font-weight:800;color:var(--ink)}
+.books li span{font-size:.6rem;font-weight:800;color:var(--ink-3)}
+[data-night="on"] .books li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+[data-night="on"] .books li b{color:#EAF3F0}
+.wave{display:flex;align-items:flex-end;gap:3px;height:40px;margin:.15rem 0 .3rem}
+.wave i{flex:1;border-radius:2px;background:linear-gradient(180deg,var(--brand-2),var(--brand));animation:wv 1.5s ease-in-out infinite alternate;height:30%}
+.wave i:nth-child(3n){animation-duration:1.1s}
+.wave i:nth-child(4n){animation-duration:1.9s}
+.wave i:nth-child(5n){animation-duration:1.35s}
+@keyframes wv{from{height:16%}to{height:100%}}
+[data-night="on"] .wave i{background:linear-gradient(180deg,#FBBF24,#14B8A6)}
+.duas{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.duas li{background:var(--page-2);border:1px solid var(--line-2);border-radius:11px;padding:.38rem .5rem}
+.duas p{margin:0;font-family:var(--naskh);font-size:.92rem;line-height:1.95;color:var(--ink)}
+.duas span{font-size:.6rem;font-weight:800;color:var(--gold-ink)}
+[data-night="on"] .duas li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+[data-night="on"] .duas p{color:#F2F8F5}
+[data-night="on"] .duas span{color:#E3C88C}
+.ptrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.1rem}
+.pt-t b{display:block;font-family:var(--kufi);font-size:.92rem;color:var(--brand)}
+.pt-t span{display:block;font-size:1.5rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
+[data-night="on"] .pt-t b{color:#8FEADD}
+[data-night="on"] .pt-t span{color:#F7EEDC}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rgbg{fill:none;stroke:var(--brand-3);stroke-width:9}
+.rgfg{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset .8s linear}
+[data-night="on"] .rgbg{stroke:rgba(255,255,255,.12)}
+.ringt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.ringt b{font-size:.78rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ringt span{font-size:.55rem;color:var(--ink-2);font-weight:800}
+[data-night="on"] .ringt b{color:#F7EEDC}
+.c2 .mini{align-self:auto;min-height:34px;font-size:.72rem;font-weight:800;border-radius:99px;padding:.28rem .75rem;
+ background:var(--brand-3);border:1px solid var(--line);color:var(--brand);text-decoration:none}
+.c2 .mini:hover{background:var(--brand-2);color:#04231F;border-color:transparent}
+.c2 .mini.gold{background:linear-gradient(135deg,var(--gold),var(--accent));color:#2A1F07;border-color:transparent;box-shadow:0 8px 18px rgba(245,158,11,.26)}
+.c2 .mini.gold:hover{filter:brightness(1.06)}
+.c2 .mini.wide{width:100%;justify-content:center}
+[data-night="on"] .c2 .mini{background:rgba(255,255,255,.09);color:#EAF5F1;border-color:rgba(255,255,255,.14)}
+[data-night="on"] .c2 .mini.gold{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#2A1F07;border-color:transparent}
+.c2 .ltext{font-family:var(--naskh);font-size:1.05rem;line-height:2;color:var(--ink);margin:.1rem 0 .3rem}
+.c2 .lref{font-size:.66rem;color:var(--ink-3);font-weight:800}
+[data-night="on"] .c2 .ltext{color:#F7EEDC}
+.c2 .bar{width:100%;height:9px;border-radius:99px;background:var(--brand-3);overflow:hidden;margin:.45rem 0 .35rem}
+.c2 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--gold));border-radius:99px;transition:width .4s ease}
+[data-night="on"] .c2 .bar{background:rgba(255,255,255,.12)}
+.c2 .heat{grid-template-columns:repeat(7,minmax(0,18px));gap:3px}
+.c2 .heat i{background:var(--brand-3)}
+.c2 .heat i.l1{background:rgba(20,184,166,.45)}
+.c2 .heat i.l2{background:rgba(20,184,166,.72)}
+.c2 .heat i.l3{background:#14B8A6}
+.c2 .heat i.l4{background:var(--accent)}
+[data-night="on"] .c2 .heat i{background:rgba(255,255,255,.12)}
+.heatleg{display:flex;align-items:center;gap:.35rem;font-size:.6rem;color:var(--ink-3);font-weight:800;margin-top:.25rem}
+.wirdrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.wirdbig{font-family:var(--kufi);font-size:1.3rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.wirdbig small{font-family:var(--sans);font-size:.7rem;color:var(--ink-2)}
+[data-night="on"] .wirdbig{color:#8FEADD}
+.strip2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.95fr);gap:.6rem;padding-top:.6rem;padding-bottom:1.6rem;align-items:start}
+.hero2 .snd,.snd{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));inset-inline-start:.7rem;top:auto;inset-inline-end:auto;z-index:60;
+ background:var(--card);border:1px solid var(--line);color:var(--brand);border-radius:99px;padding:.4rem .7rem;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;gap:.3rem;box-shadow:var(--shadow);min-height:38px}
+[data-night="on"] .snd{background:rgba(30,41,59,.9);border-color:rgba(20,184,166,.3);color:#9FF0E4}
+.snd[aria-pressed="true"]{background:var(--gold);color:#2A1F07;border-color:transparent}
+
+@media (max-width:900px){
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .col-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+ .col-side .c2:last-child{grid-column:1/-1}
+ .strip2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .hero2{padding:.35rem .35rem 0}
+ .hdr-in{padding:.4rem .45rem;gap:.35rem;border-radius:14px}
+ .brand2{width:100%}
+ .mark2{width:34px;height:34px}
+ .bt2 b{font-size:.98rem}
+ .bt2 i{font-size:.58rem}
+ .hdrnav{order:3;width:100%;margin-inline-start:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:none}
+ .hdrnav::-webkit-scrollbar{display:none}
+ .hdrnav a{font-size:.82rem;padding:.36rem .5rem;border:1px solid rgba(231,211,161,.22)}
+ .hdr-r{order:2;margin-inline-start:auto}
+ .conn{font-size:.62rem}
+ .hic span{display:none}
+ .hic{padding:.3rem .42rem;min-height:34px}
+ .hero-in{padding:.7rem .1rem .1rem}
+ .hero-sub{font-size:.78rem}
+ .stats{gap:.35rem}
+ .stat b{font-size:1.05rem}
+ .stat span{font-size:.6rem}
+ .c2{padding:.65rem .6rem}
+ .c2 .pray div b{font-size:1.06rem}
+ .c2 .pray div{font-size:.68rem;padding:.32rem .1rem}
+ .duas p{font-size:.9rem}
+ .strip2{padding-bottom:5.4rem}
+}
+
 </style>
 </head>
 <body>
@@ -509,6 +718,47 @@ body.hasplayer{padding-bottom:68px}
 <symbol id="i-source" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></symbol>
 </svg>
 
+
+<div class="sky2" aria-hidden="true"><div class="pat"></div><div class="glow"></div><div class="glow g2"></div></div>
+
+<section class="hero2" id="top" aria-label="بوابة جَنَّة القرءان">
+  <header class="hdr2">
+    <div class="hdr-in">
+      <a class="brand2" href="#top">
+        <svg class="mark2" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0B4A45"/></linearGradient></defs>
+          <circle cx="32" cy="32" r="31" fill="url(#mg2)"/>
+          <circle cx="32" cy="32" r="28.4" fill="none" stroke="#C39A4E" stroke-width="1"/>
+          <path d="M32 13c-6.6 3.8-10.4 9.6-10.4 16.4V49h20.8V29.4C42.4 22.6 38.6 16.8 32 13z" fill="none" stroke="#F3E6C6" stroke-width="1.7"/>
+          <path d="M25.8 49V30.2c0-4.8 2.6-8.6 6.2-11.4 3.6 2.8 6.2 6.6 6.2 11.4V49" fill="none" stroke="#F3E6C6" stroke-width="1.1" opacity=".6"/>
+          <circle cx="32" cy="19" r="2.6" fill="#F3E6C6"/>
+          <path d="M22 52h20" stroke="#C39A4E" stroke-width="1.2"/>
+        </svg>
+        <span class="bt2"><b>جَنَّة القرءان</b><i>بوابة القرآن الرقمية اليومية</i></span>
+      </a>
+      <nav class="hdrnav" aria-label="أقسام البوابة">
+        <a class="on" href="#top">الرئيسية</a>
+        <a href="#" data-open="المصحف">المصحف</a>
+        <a href="#portal-library">المكتبة</a>
+        <a href="#portal-learn">المعلّم</a>
+        <a href="#daily">التذكرة</a>
+        <a href="#portal-ibadah">العبادة</a>
+        <a href="#duas">أدعية</a>
+      </nav>
+      <div class="hdr-r">
+        <span class="conn"><i></i>متصل الآن</span>
+        <button class="hic" id="btn-hsearch" aria-label="ابحث في البوابة" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg><span>بحث</span></button>
+        <a class="hic" href="#daily" aria-label="تذكرة اليوم"><svg class="ic"><use href="#i-star"/></svg><span>تذكرة</span></a>
+      </div>
+    </div>
+    <div class="hsearch" id="hsearch" hidden>
+      <form class="searchbox" role="search" onsubmit="return false">
+        <input id="q" type="search" placeholder="ابحث في البوابة: آية، دعاء، كتاب، درس…" aria-label="ابحث في البوابة" autocomplete="off">
+        <button class="go" type="submit" aria-label="ابحث"><svg class="ic"><use href="#i-search"/></svg>ابحث</button>
+        <div class="sres" id="sres" role="listbox" aria-label="نتائج البحث"></div>
+      </form>
+    </div>
+    <div class="toolrow">
 <div class="topbar">
   <div class="wrap">
     <div class="navctl" aria-label="أزرار التنقل">
@@ -547,46 +797,34 @@ body.hasplayer{padding-bottom:68px}
     </div>
   </div>
 </div>
+    </div>
+  </header>
 
-
-<section class="portal-screen" id="gate-screen" aria-label="بوابة جَنَّة القرءان">
-  <div class="sky" aria-hidden="true">
-    <div class="stars" id="sky-stars"></div>
-    <div class="orb" id="sky-orb"></div>
-    <div class="haze"></div>
+  <div class="hero-in">
+    <h1 class="hero-title">بوابة القرآن الرقمية اليومية</h1>
+    <p class="hero-sub">مصحف وورد وأدعية ومواقيت القاهرة على شاشتك — كل حاجة بتتحفظ على جهازك، من غير حساب.</p>
+    <div class="hero-live">
+      <span class="badge-live"><i></i>مباشر الآن</span>
+      <span class="hsep"></span>
+      <span class="hl" id="cell-date">—</span>
+      <span class="hsep"></span>
+      <span class="hl hclock" id="clock">—</span>
+      <span id="hdr-date" style="display:none"></span>
+    </div>
+    <div class="stats" aria-label="أرقام المصحف">
+      <div class="stat"><svg class="ic"><use href="#i-quran"/></svg><b>١١٤</b><span>سورة</span></div>
+      <div class="stat"><svg class="ic"><use href="#i-scroll"/></svg><b>٦٢٣٦</b><span>آية</span></div>
+      <div class="stat"><svg class="ic"><use href="#i-library"/></svg><b>٣٠</b><span>جزءًا</span></div>
+      <div class="stat"><svg class="ic"><use href="#i-book"/></svg><b>٦٠٤</b><span>صفحات</span></div>
+    </div>
+    <div class="statnote">أرقام ثابتة من المصحف نفسه — مفيش أرقام زوار ولا إحصائيات مجتمع.</div>
   </div>
-  <svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 300V236h60v-18c0-16 12-26 26-26s26 10 26 26v18h44v-70c0-30 22-52 50-52s50 22 50 52v70h52v-40c0-12 9-20 20-20s20 8 20 20v40h48v-96c0-44 34-78 78-78s78 34 78 78v96h60v-30c0-10 8-17 18-17s18 7 18 17v30h56V150c0-52 42-94 94-94s94 42 94 94v86h58v-44c0-12 9-20 20-20s20 8 20 20v44h52V180c0-36 28-64 64-64s64 28 64 64v56h60v-26c0-10 8-17 18-17s18 7 18 17v26h58v-64c0-40 32-72 72-72s72 32 72 72v64h60v-18c0-14 11-24 25-24s25 10 25 24v18h62V300Z"/>
-  </svg>
-  <div class="gate-wrap">
-    <svg class="gate" viewBox="0 0 620 780" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F0DCA8"/><stop offset="1" stop-color="#B98F3E" stop-opacity=".35"/>
-        </linearGradient>
-        <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0E4F49"/><stop offset="1" stop-color="#062622"/>
-        </linearGradient>
-        <pattern id="gpat" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M20 4l7 11 13-1-7 11 7 11-13-1-7 11-7-11-13 1 7-11-7-11 13 1z" fill="none" stroke="#C39A4E" stroke-opacity=".28" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <g class="leaves">
-        <path class="leaf leaf-l" d="M310 26 C 158 26 66 154 66 302 V754 H310 Z" fill="url(#door)" stroke="url(#gg)" stroke-width="2"/>
-        <path class="leaf leaf-r" d="M310 26 C 462 26 554 154 554 302 V754 H310 Z" fill="url(#door)" stroke="url(#gg)" stroke-width="2"/>
-        <path class="leaf leaf-l" d="M310 26 C 158 26 66 154 66 302 V754 H310 Z" fill="url(#gpat)"/>
-        <path class="leaf leaf-r" d="M310 26 C 462 26 554 154 554 302 V754 H310 Z" fill="url(#gpat)"/>
-        <circle class="knob" cx="310" cy="150" r="7"/>
-      </g>
-      <path class="gframe" d="M310 12 C 142 12 44 148 44 302 V768 H576 V302 C576 148 478 12 310 12 Z" fill="none" stroke="url(#gg)" stroke-width="3"/>
-      
-    </svg>
-    <div class="gate-inner">
-      <div class="live"><i></i>مباشر الآن</div>
-      <div class="gdate" id="cell-date">—</div>
-      <div class="gclock" id="clock">—</div>
-      <div class="gcount" id="p-count">—</div>
-      <div class="gnext" id="next-pray">—</div>
+</section>
+
+<div class="wrap grid2">
+  <div class="col-main">
+    <article class="c2" id="ibadah">
+      <div class="c2h"><svg class="ic"><use href="#i-compass"/></svg><h3>العبادة اليومية</h3><span class="tag2">مواقيت القاهرة</span></div>
       <div class="pray" id="pray">
         <div data-p="fajr"><b>—</b>الفجر</div>
         <div data-p="sunrise"><b>—</b>الشروق</div>
@@ -595,86 +833,98 @@ body.hasplayer{padding-bottom:68px}
         <div data-p="maghrib"><b>—</b>المغرب</div>
         <div data-p="isha"><b>—</b>العشاء</div>
       </div>
-      <a class="enter" href="#" data-open="المصحف"><span>ادخل</span><svg class="ic"><use href="#i-chev"/></svg></a>
-      <div class="ghint">يفتح المصحف من عند آخر صفحة وقفت عندها</div>
-    </div>
-  </div>
-  <div class="living-strip" aria-label="آية اليوم ووردك ورحلتك">
-    <article class="lcard" aria-label="آية اليوم">
-      <div class="lk">آية اليوم</div>
-      <p class="ltext" id="ayah-text">… بيتجاب آية اليوم من المصدر</p>
-      <div class="lref" id="ayah-ref"></div>
-      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
-        <button class="mini" id="ayah-copy">نسخ</button>
-        <button class="mini" id="ayah-save">حفظ</button>
-      </div>
+      <div class="c2n" id="next-pray">—</div>
+      <div class="c2f"><a class="mini gold" href="#duas">أذكار وأدعية</a><a class="mini" href="#portal-ibadah">كل العبادات</a></div>
     </article>
-    <article class="lcard" aria-label="وردك اليوم">
-      <div class="lk">وردك اليوم</div>
-      <div class="lbig"><span id="wird-num">٠</span> <span id="wird-of">من</span> <span id="wird-goal">٢٠</span> <span id="wird-unit">صفحة</span></div>
-      <div class="bar"><i id="wird-bar"></i></div>
-      <div class="heat" id="heat" aria-label="آخر ٥ أسابيع"></div>
-      <div class="heatleg">آخر ٥ أسابيع</div>
-      <button class="mini gold" id="wird-add">+ إنجاز صفحة</button>
-      <div class="lnote">بيتحفظ على جهازك — من غير حساب</div>
-    </article>
-    <article class="lcard" aria-label="أكمل رحلتك">
-      <div class="lk">أكمل رحلتك</div>
-      <div class="lbig" id="cont-last">لم تبدأ بعد</div>
-      <div class="lsub">المحفوظات: <span id="cont-bm">٠</span></div>
-      <a class="mini gold" href="#" data-open="المصحف">افتح المصحف</a>
-    </article>
-  </div>
-  <button class="snd" id="snd-btn" aria-pressed="false" title="صوت خفيف اختياري"><svg class="ic"><use href="#i-mic"/></svg><span>صوت</span></button>
-  <a class="scrolldown" href="#explore" aria-label="كمّل لتحت"><svg class="ic"><use href="#i-down"/></svg></a>
-</section>
-<header class="site-head" id="top">
-  <div class="wrap head-grid">
-    <a class="brand" href="#top">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12786E"/><stop offset="1" stop-color="#0A3C38"/></linearGradient></defs>
-        <circle cx="32" cy="32" r="31" fill="url(#mg)"/>
-        <circle cx="32" cy="32" r="28.4" fill="none" stroke="#C39A4E" stroke-width="1"/>
-        <path d="M32 13c-6.6 3.8-10.4 9.6-10.4 16.4V49h20.8V29.4C42.4 22.6 38.6 16.8 32 13z" fill="none" stroke="#E7D3A1" stroke-width="1.6"/>
-        <path d="M25.8 49V30.2c0-4.8 2.6-8.6 6.2-11.4 3.6 2.8 6.2 6.6 6.2 11.4V49" fill="none" stroke="#E7D3A1" stroke-width="1.1" opacity=".55"/>
-        <circle cx="32" cy="19" r="2.6" fill="#E7D3A1"/>
-        <path d="M22 52h20" stroke="#C39A4E" stroke-width="1.2"/>
-      </svg>
-      <span>
-        <h1>جَنَّة القرءان</h1>
-        <span class="tag">بوابتك المتكاملة إلى القرآن وعلومه والعبادة — صدقة جارية</span>
-        <span class="date"><svg class="ic"><use href="#i-clock"/></svg><span id="hdr-date">—</span></span>
-      </span>
-    </a>
-    <div>
-      <form class="searchbox" role="search" onsubmit="return false">
-        <input id="q" type="search" placeholder="ابحث في البوابة كلها: آية، حديث، دعاء، كتاب، درس…" aria-label="ابحث في البوابة" autocomplete="off">
-        <button class="go" type="submit" aria-label="ابحث"><svg class="ic"><use href="#i-search"/></svg>ابحث</button>
-        <div class="sres" id="sres" role="listbox" aria-label="نتائج البحث"></div>
-      </form>
-      <div class="chips"><span>الأكثر بحثًا:</span>
-        <a href="#" data-q="الصبر">آية عن الصبر</a>
-        <a href="#" data-q="دعاء الهم">دعاء الهم</a>
-        <a href="#" data-q="النية">حديث عن النية</a>
-        <a href="#" data-q="الصيام">أحكام الصيام</a>
-        <a href="#" data-q="الأذكار">أذكار الصباح</a>
-      </div>
-    </div>
-  </div>
-</header>
 
-<nav class="doors" aria-label="البوابات السبع">
-  <div class="wrap">
-    <a href="#portal-quran" data-door="portal-quran"><svg class="ic"><use href="#i-quran"/></svg>المصحف</a>
-    <a href="#portal-ibadah" data-door="portal-ibadah"><svg class="ic"><use href="#i-beads"/></svg>العبادة</a>
-    <a href="#portal-learn" data-door="portal-learn"><svg class="ic"><use href="#i-pen"/></svg>التعلّم</a>
-    <a href="#portal-kids" data-door="portal-kids"><svg class="ic"><use href="#i-kid"/></svg>براعم الإيمان</a>
-    <a href="#portal-library" data-door="portal-library"><svg class="ic"><use href="#i-library"/></svg>المكتبة</a>
-    <a href="#portal-seasons" data-door="portal-seasons"><svg class="ic"><use href="#i-cal"/></svg>المواسم</a>
-    <a href="#portal-new" data-door="portal-new"><svg class="ic"><use href="#i-door"/></svg>المهتدون</a>
-    <a href="#more" data-door="more"><svg class="ic"><use href="#i-plus"/></svg>المزيد</a>
+    <article class="c2" id="mushaf">
+      <div class="c2h"><svg class="ic"><use href="#i-quran"/></svg><h3>المصحف الشريف</h3><span class="tag2">متابعة</span></div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="c2n">آخر موضع: <b id="cont-last">لم تبدأ بعد</b> · المحفوظات: <b id="cont-bm">٠</b></div>
+      <div class="c2f"><a class="mini gold" href="#" data-open="المصحف">ابدأ التلاوة</a><a class="mini" href="#portal-quran">أقسام المصحف</a></div>
+    </article>
+
+    <article class="c2" id="academy">
+      <div class="c2h"><svg class="ic"><use href="#i-pen"/></svg><h3>أكاديمية التعلّم</h3><span class="tag2 soon2">قريبًا</span></div>
+      <p class="c2p">مساران: التجويد والتفسير. كل درس بمرجعه، ومن غير فتاوى ولا رأي مولّد.</p>
+      <div class="tracks">
+        <span class="track"><svg class="ic"><use href="#i-mic"/></svg>تجويد</span>
+        <span class="track"><svg class="ic"><use href="#i-book"/></svg>تفسير</span>
+        <span class="track"><svg class="ic"><use href="#i-star"/></svg>حفظ ومراجعة</span>
+      </div>
+      <div class="c2f"><a class="mini" href="#portal-learn">اعرف الخطة</a></div>
+    </article>
+
+    <article class="c2" id="library">
+      <div class="c2h"><svg class="ic"><use href="#i-library"/></svg><h3>المكتبة الرقمية</h3><span class="tag2 soon2">قريبًا</span></div>
+      <ul class="books">
+        <li><b>تفسير ابن كثير</b><span>تفسير</span></li>
+        <li><b>صحيح البخاري</b><span>حديث</span></li>
+        <li><b>رياض الصالحين</b><span>أخلاق وسلوك</span></li>
+      </ul>
+      <div class="c2n">الكتب بتتفتح جوّه البوابة بنسخة كاملة بمصدرها — لسه بتتجهّز.</div>
+      <div class="c2f"><a class="mini" href="#portal-library">المكتبة</a></div>
+    </article>
   </div>
-</nav>
+
+  <aside class="col-side">
+    <article class="c2" id="radio">
+      <div class="c2h"><svg class="ic"><use href="#i-radio"/></svg><h3>البث المباشر</h3><span class="tag2 live2"><i></i>مباشر</span></div>
+      <p class="c2p">إذاعة القرآن الكريم — السعودية</p>
+      <audio id="radio-a" preload="none" src="https://stream.radiojar.com/0tpy1h0kxtzuv"></audio>
+      <button class="mini gold wide" id="radio-btn" aria-pressed="false"><svg class="ic"><use href="#i-radio"/></svg><span>شغّل الإذاعة</span></button>
+      <div class="c2n src2">المصدر: mp3quran.net — بث حقيقي مش تسجيل عندنا.</div>
+    </article>
+
+    <article class="c2" id="duas">
+      <div class="c2h"><svg class="ic"><use href="#i-beads"/></svg><h3>أدعية مأثورة</h3><span class="tag2">بمصدرها</span></div>
+      <ul class="duas">
+        <li><p>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><span>سورة البقرة — ٢٠١</span></li>
+        <li><p>رَبِّ زِدْنِي عِلْمًا</p><span>سورة طه — ١١٤</span></li>
+        <li><p>رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي</p><span>سورة إبراهيم — ٤٠</span></li>
+      </ul>
+      <div class="c2n src2">كل دعاء بآيته — مفيش نص من غير مصدر.</div>
+    </article>
+
+    <article class="c2" id="ptimes">
+      <div class="c2h"><svg class="ic"><use href="#i-clock"/></svg><h3>مواقيت الصلاة</h3><span class="tag2">القاهرة</span></div>
+      <div class="ptrow">
+        <div class="pt-t"><b id="p-name">—</b><span id="p-time">—</span></div>
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rgbg"/><circle cx="50" cy="50" r="44" class="rgfg" id="rg-fg"/></svg>
+          <div class="ringt"><b id="p-count">—</b><span>باقي</span></div>
+        </div>
+      </div>
+      <div class="c2n src2">المصدر: Aladhan — طريقة ٥ (الهيئة المصرية العامة للمساحة).</div>
+    </article>
+  </aside>
+</div>
+
+<div class="wrap strip2">
+  <article class="c2" id="wird">
+    <div class="c2h"><svg class="ic"><use href="#i-star"/></svg><h3>وردك اليوم</h3><span class="tag2">على جهازك</span></div>
+    <div class="wirdrow">
+      <div class="wirdbig"><span id="wird-num">٠</span> <small id="wird-of">من</small> <span id="wird-goal">٢٠</span> <small id="wird-unit">صفحة</small></div>
+      <button class="mini gold" id="wird-add">+ إنجاز صفحة</button>
+    </div>
+    <div class="bar"><i id="wird-bar"></i></div>
+    <div class="heat" id="heat" aria-label="آخر ٥ أسابيع"></div>
+    <div class="heatleg">آخر ٥ أسابيع — كل مربع يوم</div>
+  </article>
+  <article class="c2" id="resume">
+    <div class="c2h"><svg class="ic"><use href="#i-chev"/></svg><h3>أكمل رحلتك</h3><span class="tag2">من غير حساب</span></div>
+    <p class="c2p">افتح المصحف، وأول ما توقف هنحفظ موضعك هنا على جهازك.</p>
+    <div class="c2n">آخر موضع: <b id="resume-last">لم تبدأ بعد</b></div>
+    <div class="c2f"><a class="mini gold" href="#" data-open="المصحف">افتح المصحف</a><a class="mini" href="#daily">تذكرة اليوم</a></div>
+  </article>
+  <article class="c2" id="ayah">
+    <div class="c2h"><svg class="ic"><use href="#i-scroll"/></svg><h3>آية اليوم</h3><span class="tag2" id="ayah-date">—</span></div>
+    <p class="ltext" id="ayah-text">… بيتجاب آية اليوم من المصدر</p>
+    <div class="lref" id="ayah-ref"></div>
+    <div class="c2f"><button class="mini" id="ayah-copy">نسخ</button><button class="mini" id="ayah-save">حفظ</button></div>
+  </article>
+</div>
+<button class="snd" id="snd-btn" aria-pressed="false" title="صوت خفيف اختياري"><svg class="ic"><use href="#i-mic"/></svg><span>صوت</span></button>
 
 <main id="main">
 <section class="wrap sec" id="portals" aria-label="البوابات">
@@ -1011,7 +1261,7 @@ function nextPray(){const now=new Date();const mins=now.getHours()*60+now.getMin
  for(const k of order){const [h,m]=PRAY[k].split(':').map(Number);if(h*60+m>mins){next={k,mins:h*60+m};break}}
  if(!next){next={k:'fajr',mins:24*60+ +PRAY.fajr.split(':')[0]*60+ +PRAY.fajr.split(':')[1]}}
  const diff=next.mins-mins;const hh=Math.floor(diff/60),mm=diff%60;
- $('#next-pray').textContent=lang==='en'?('Next prayer: '+EN_NAMES[next.k]+' — in '+hh+'h '+mm+'m'):('الصلاة القادمة: '+NAMES[next.k]+' — بعد '+ar(hh)+' ساعة و'+ar(mm)+' دقيقة');
+ $('#next-pray').textContent=lang==='en'?('Next prayer: '+EN_NAMES[next.k]+' — '+PRAY[next.k]):('الصلاة القادمة: '+NAMES[next.k]+' — '+ar(PRAY[next.k]));
  $$('#pray div').forEach(d=>d.classList.toggle('on',d.dataset.p===next.k))}
 function tick(){const d=new Date();
  const h=hijri(d),g=greg(d),hs=hijri(d,false),gs=greg(d,false);
@@ -1321,6 +1571,43 @@ if(sndBtn)sndBtn.addEventListener('click',()=>{try{if(!sndCtx)buildSound();if(sn
 
 /* portal counts */
 $$('.portal').forEach(p=>{const n=$$('.links a',p).length;const c=$('.count',p);if(c)c.textContent=(lang==='en'?n+' entrances':ar(n)+' مداخل')});
+})();
+</script>
+
+<script>
+/* v2: countdown ring, next-prayer name+time, header search toggle, live radio */
+(function(){
+ var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+ function marks(){var o=['fajr','sunrise','dhuhr','asr','maghrib','isha'],m=[];
+  o.forEach(function(k){var v=(typeof PRAY!=='undefined'&&PRAY[k])||'00:00';var p=String(v).split(':');m.push({k:k,s:(+p[0]||0)*3600+(+p[1]||0)*60,t:String(v)})});return m}
+ function pad2(n){return String(n).length<2?'0'+n:String(n)}
+ function tick(){
+  var d=new Date(),secs=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),ms=marks();
+  var prev=null,next=null;
+  for(var i=0;i<ms.length;i++){if(ms[i].s<=secs)prev=ms[i];else{next=ms[i];break}}
+  if(!next){next=ms[0];}
+  var prevS=prev?prev.s:next.s-86400,total=Math.max(60,next.s-prevS);
+  var pct=Math.max(0,Math.min(1,(secs-prevS)/total));
+  var fg=document.getElementById('rg-fg');if(fg)fg.setAttribute('stroke-dashoffset',String(276.5*(1-pct)));
+  var pn=document.getElementById('p-name');if(pn)pn.textContent=NAMES[next.k]||'';
+  var pt=document.getElementById('p-time');if(pt)pt.textContent=next.t;
+  var hn=document.getElementById('hdr-date');if(hn)hn.textContent=d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+ }
+ tick();setInterval(tick,1000);
+ try{if(/[?&]night=1/.test(location.search)){document.documentElement.dataset.night='on'}}catch(e){}
+ function syncResume(){var l=document.getElementById('resume-last'),c=document.getElementById('cont-last');
+  var v=c?c.textContent:'';if(l&&v)l.textContent=v}
+ syncResume();setInterval(syncResume,2500);
+ var sb=document.getElementById('btn-hsearch'),hs=document.getElementById('hsearch');
+ if(sb&&hs)sb.addEventListener('click',function(){var on=hs.hasAttribute('hidden');if(on)hs.removeAttribute('hidden');else hs.setAttribute('hidden','');sb.setAttribute('aria-expanded',on?'true':'false');if(on){var q=document.getElementById('q');if(q)setTimeout(function(){q.focus()},80)}});
+ var rb=document.getElementById('radio-btn'),ra=document.getElementById('radio-a');
+ if(rb&&ra)rb.addEventListener('click',function(){
+  var lab=rb.querySelector('span');
+  if(ra.paused){var pr=ra.play();if(pr&&pr.catch)pr.catch(function(){if(typeof toast==='function')toast('البث مش راضي يشتغل — جرّب تاني');});
+   rb.setAttribute('aria-pressed','true');if(lab)lab.textContent='إيقاف الإذاعة';
+   if(ra.addEventListener)ra.addEventListener('playing',function(){rb.setAttribute('aria-pressed','true')},{once:true});
+  }else{ra.pause();rb.setAttribute('aria-pressed','false');if(lab)lab.textContent='شغّل الإذاعة'}
+ });
 })();
 </script>
 </body>
